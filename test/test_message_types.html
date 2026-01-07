@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Message Type Test</title>
+</head>
+<body>
+    <h1>Message Type Test</h1>
+    <div id="output"></div>
+    
+    <script>
+        // Simulate the message handler from App.tsx
+        function handleMessage(msg) {
+            const output = document.getElementById('output');
+            
+            switch (msg.type) {
+                case "asr_interim":
+                    output.innerHTML += `<p>✅ asr_interim: "${msg.text}" (interim)</p>`;
+                    break;
+
+                case "asr_final":
+                    output.innerHTML += `<p>✅ asr_final: "${msg.text}" (final)</p>`;
+                    break;
+
+                case "asr":
+                    if (msg.partial !== false) {
+                        output.innerHTML += `<p>✅ asr: "${msg.text}" (partial)</p>`;
+                    } else {
+                        output.innerHTML += `<p>✅ asr: "${msg.text}" (final)</p>`;
+                    }
+                    break;
+
+                case "ready":
+                    output.innerHTML += `<p>✅ ready: Server ready - handshake complete</p>`;
+                    break;
+
+                case "ser":
+                    output.innerHTML += `<p>✅ ser: ${msg.emotion} (${(msg.confidence || 0).toFixed(2)})</p>`;
+                    break;
+
+                case 'heartbeat':
+                    output.innerHTML += `<p>✅ heartbeat: ${JSON.stringify(msg.stats)}</p>`;
+                    break;
+
+                case 'finalized':
+                    output.innerHTML += `<p>✅ finalized: stream processing completed</p>`;
+                    break;
+
+                case 'error':
+                    output.innerHTML += `<p>❌ error: ${msg.message || JSON.stringify(msg)}</p>`;
+                    break;
+
+                default:
+                    output.innerHTML += `<p>❓ unknown inbound type: ${msg.type}</p>`;
+            }
+        }
+        
+        // Test various message types
+        const testMessages = [
+            { type: "ready", message: "Ready to receive audio" },
+            { type: "asr", text: "Hello world", partial: true },
+            { type: "asr", text: "Hello world complete", partial: false },
+            { type: "asr_interim", text: "How are you" },
+            { type: "asr_final", text: "How are you today?" },
+            { type: "ser", emotion: "happy", confidence: 0.85 },
+            { type: "heartbeat", stats: { bufferedMs: 250, chunksIn: 15 } },
+            { type: "finalized", message: "Stream processing completed" },
+            { type: "error", message: "Test error message" },
+            { type: "unknown_type", data: "This should show as unknown" }
+        ];
+        
+        testMessages.forEach((msg, index) => {
+            setTimeout(() => handleMessage(msg), index * 500);
+        });
+    </script>
+</body>
+</html>

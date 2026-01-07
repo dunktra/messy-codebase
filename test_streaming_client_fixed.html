@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Streaming Client - Fixed</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f0f0; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .controls { margin: 20px 0; }
+        button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; }
+        .start { background: #4CAF50; color: white; border: none; border-radius: 5px; }
+        .stop { background: #f44336; color: white; border: none; border-radius: 5px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; font-weight: bold; }
+        .connected { background: #d4edda; color: #155724; }
+        .disconnected { background: #f8d7da; color: #721c24; }
+        .recording { background: #fff3cd; color: #856404; }
+        .output { background: #f8f9fa; border: 1px solid #dee2e6; padding: 15px; margin: 10px 0; border-radius: 5px; height: 200px; overflow-y: auto; }
+        .transcript { background: #e7f3ff; border-left: 4px solid #007bff; padding: 10px; margin: 5px 0; }
+        .emotion { background: #f0f8ff; border-left: 4px solid #17a2b8; padding: 10px; margin: 5px 0; }
+        .error { background: #f8d7da; border-left: 4px solid #dc3545; padding: 10px; margin: 5px 0; }
+        .diagnostic { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px; margin: 5px 0; font-family: monospace; font-size: 12px; }
+        .stats { font-family: monospace; font-size: 12px; background: #f8f9fa; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .interim { font-style: italic; color: #666; }
+        .final { font-weight: bold; color: #000; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎙️ Real-time Voice Streaming Client (Fixed)</h1>
+        
+        <div class="controls">
+            <button id="connectBtn" class="start">Connect</button>
+            <button id="startBtn" class="start" disabled>Start Recording</button>
+            <button id="stopBtn" class="stop" disabled>Stop Recording</button>
+            <button id="clearBtn">Clear Output</button>
+        </div>
+        
+        <div class="controls">
+            <label><input type="checkbox" id="enableASR" checked> Enable ASR</label>
+            <label><input type="checkbox" id="enableSER" checked> Enable SER</label>
+            <label><input type="checkbox" id="enableInterim" checked> Enable Interim Results</label>
+        </div>
+        
+        <div id="status" class="status disconnected">Disconnected</div>
+        
+        <div class="output" id="output"></div>
+        
+        <div class="stats" id="stats">
+            Connection: Not connected<br>
+            Audio chunks sent: 0<br>
+            ASR results received: 0<br>
+            SER results received: 0
+        </div>
+    </div>
+
+    <script>
+        class VoiceStreamingClient {
+            constructor() {
+                this.ws = null;
+                this.audioContext = null;
+                this.mediaStream = null;
+                this.processor = null;
+                this.isRecording = false;
+                this.isConnected = false;
+                this.seq = 0;
+                this.stats = {
+                    chunksSent: 0,
+                    asrReceived: 0,
+                    serReceived: 0,
+                    startTime: null
+                };
+                
+                this.setupUI();
+            }
+            
+            setupUI() {
+                this.connectBtn = document.getElementById('connectBtn');
+                this.startBtn = document.getElementById('startBtn');
+                this.stopBtn = document.getElementById('stopBtn');
+                this.clearBtn = document.getElementById('clearBtn');
+                this.statusDiv = document.getElementById('status');
+                this.outputDiv = document.getElementById('output');
+                this.statsDiv = document.getElementById('stats');
+                this.enableASR = document.getElementById('enableASR');
+                this.enableSER = document.getElementById('enableSER');
+                this.enableInterim = document.getElementById('enableInterim');
+                
+                this.connectBtn.onclick = () => this.connect();
+                this.startBtn.onclick = () => this.startRecording();
+                this.stopBtn.onclick = () => this.stopRecording();
+                this.clearBtn.onclick = () => this.clearOutput();
+            }
+            
+            log(message, type = 'info') {
+                const timestamp = new Date().toLocaleTimeString();
+                const div = document.createElement('div');
+                div.className = type;
+                div.innerHTML = `<strong>[${timestamp}]</strong> ${message}`;
+                this.outputDiv.appendChild(div);
+                this.outputDiv.scrollTop = this.outputDiv.scrollHeight;
+                console.log(`[${type.toUpperCase()}] ${message}`);
+            }
+            
+            updateStats() {
+                const duration = this.stats.startTime ? 
+                    (Date.now() - this.stats.startTime) / 1000 : 0;
+                    
+                this.statsDiv.innerHTML = `
+                    Connection: ${this.isConnected ? 'Connected' : 'Disconnected'}<br>
+                    Recording: ${this.isRecording ? 'Yes' : 'No'}<br>
+                    Duration: ${duration.toFixed(1)}s<br>
+                    Audio chunks sent: ${this.stats.chunksSent}<br>
+                    ASR results received: ${this.stats.asrReceived}<br>
+                    SER results received: ${this.stats.serReceived}
+                `;
+            }
+            
+            updateStatus(status, className) {
+                this.statusDiv.textContent = status;
+                this.statusDiv.className = `status ${className}`;
+            }
+            
+            async connect() {
+                try {
+                    this.log("🔗 Connecting to WebSocket...");
+                    this.ws = new WebSocket('ws://localhost:8000/voice?token=dev_token_12345&profile=cpu');
+                    
+                    this.ws.onopen = () => {
+                        this.isConnected = true;
+                        this.updateStatus("Connected - Waiting for start", "connected");
+                        this.connectBtn.disabled = true;
+                        this.startBtn.disabled = false;
+                        this.log("✅ WebSocket connected");
+                        this.updateStats();
+                        
+                        // Send start message with feature flags
+                        const startMessage = {
+                            type: "start",
+                            enable_asr: this.enableASR.checked,
+                            enable_ser: this.enableSER.checked,
+                            sampleRate: 16000,
+                            interim: this.enableInterim.checked
+                        };
+                        
+                        this.ws.send(JSON.stringify(startMessage));
+                        this.log(`📋 Sent start message: ASR=${startMessage.enable_asr}, SER=${startMessage.enable_ser}`);
+                    };
+                    
+                    this.ws.onmessage = (event) => {
+                        this.handleMessage(JSON.parse(event.data));
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.isConnected = false;
+                        this.updateStatus("Disconnected", "disconnected");
+                        this.connectBtn.disabled = false;
+                        this.startBtn.disabled = true;
+                        this.stopBtn.disabled = true;
+                        this.log("❌ WebSocket disconnected");
+                        this.updateStats();
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        this.log(`❌ WebSocket error: ${error}`, 'error');
+                    };
+                    
+                } catch (error) {
+                    this.log(`❌ Connection failed: ${error}`, 'error');
+                }
+            }
+            
+            handleMessage(data) {
+                const type = data.type;
+                
+                switch(type) {
+                    case 'asr_interim':
+                    case 'asr_result':
+                        this.stats.asrReceived++;
+                        const text = data.text || data.transcript || '';
+                        const isPartial = data.partial || type === 'asr_interim';
+                        const confidence = data.confidence || 0;
+                        
+                        this.log(
+                            `🎯 ASR (${isPartial ? 'interim' : 'final'}): "${text}" (conf: ${confidence.toFixed(3)})`,
+                            'transcript'
+                        );
+                        break;
+                        
+                    case 'ser_result':
+                        this.stats.serReceived++;
+                        const emotion = data.emotion || 'unknown';
+                        const serConfidence = data.confidence || 0;
+                        
+                        this.log(
+                            `😊 SER: ${emotion} (conf: ${serConfidence.toFixed(3)})`,
+                            'emotion'
+                        );
+                        break;
+                        
+                    case 'eos':
+                        const reason = data.reason || 'unknown';
+                        const stats = data.stats || {};
+                        this.log(`🏁 EOS: ${reason} - Stats: ${JSON.stringify(stats)}`, 'diagnostic');
+                        break;
+                        
+                    case 'error':
+                        const errorMsg = data.message || 'Unknown error';
+                        this.log(`❌ Error: ${errorMsg}`, 'error');
+                        break;
+                        
+                    case 'status':
+                        const message = data.message || 'Status update';
+                        const details = data.details || {};
+                        this.log(`📊 Status: ${message} - ${JSON.stringify(details)}`, 'diagnostic');
+                        break;
+                        
+                    case 'heartbeat':
+                        const hbStats = data.stats || {};
+                        this.log(`💓 Heartbeat: ${JSON.stringify(hbStats)}`, 'diagnostic');
+                        break;
+                        
+                    case 'backpressure':
+                        const bpReason = data.reason || 'unknown';
+                        const queueSize = data.queueSize || 0;
+                        this.log(`🚨 Backpressure: ${bpReason} (queue: ${queueSize})`, 'error');
+                        break;
+                        
+                    case 'handshake_ack':
+                        const features = data.features_enabled || {};
+                        const models = data.models_ready || {};
+                        const config = data.server_config || {};
+                        this.log(`🤝 Handshake ACK: Features=${JSON.stringify(features)}, Models=${JSON.stringify(models)}`, 'diagnostic');
+                        break;
+                        
+                    case 'diagnostic':
+                        const level = data.level || 'info';
+                        const diagMsg = data.message || 'Diagnostic message';
+                        this.log(`🔍 Diagnostic [${level}]: ${diagMsg}`, 'diagnostic');
+                        break;
+                        
+                    default:
+                        this.log(`❓ Unknown message type: ${type} - ${JSON.stringify(data)}`, 'diagnostic');
+                }
+                
+                this.updateStats();
+            }
+            
+            async startRecording() {
+                if (this.isRecording) return;
+                
+                try {
+                    this.log("🎤 Requesting microphone access...");
+                    
+                    // Get audio stream with specific constraints
+                    this.mediaStream = await navigator.mediaDevices.getUserMedia({
+                        audio: {
+                            channelCount: 1,
+                            sampleRate: 48000,  // We'll resample to 16kHz in the worklet
+                            echoCancellation: true,
+                            noiseSuppression: true,
+                            autoGainControl: true
+                        },
+                        video: false
+                    });
+                    
+                    // Create audio context
+                    this.audioContext = new AudioContext({ sampleRate: 48000 });
+                    
+                    // Load and setup AudioWorklet for proper resampling
+                    await this.audioContext.audioWorklet.addModule(this.createAudioWorkletURL());
+                    
+                    const source = this.audioContext.createMediaStreamSource(this.mediaStream);
+                    this.processor = new AudioWorkletNode(this.audioContext, 'audio-resampler-processor');
+                    
+                    // Handle audio data from worklet
+                    this.processor.port.onmessage = (event) => {
+                        this.sendAudioChunk(event.data);
+                    };
+                    
+                    source.connect(this.processor);
+                    
+                    this.isRecording = true;
+                    this.stats.startTime = Date.now();
+                    this.seq = 0;
+                    this.updateStatus("Recording...", "recording");
+                    this.startBtn.disabled = true;
+                    this.stopBtn.disabled = false;
+                    this.log("✅ Recording started");
+                    this.updateStats();
+                    
+                } catch (error) {
+                    this.log(`❌ Failed to start recording: ${error}`, 'error');
+                }
+            }
+            
+            createAudioWorkletURL() {
+                // Create AudioWorklet that properly resamples 48kHz → 16kHz
+                const workletCode = `
+                class AudioResamplerProcessor extends AudioWorkletProcessor {
+                    constructor() {
+                        super();
+                        this.inputSampleRate = 48000;
+                        this.outputSampleRate = 16000;
+                        this.ratio = this.inputSampleRate / this.outputSampleRate; // 3.0
+                        this.buffer = [];
+                        this.frameCount = 0;
+                    }
+                    
+                    process(inputs, outputs, parameters) {
+                        const input = inputs[0];
+                        if (!input || !input[0]) return true;
+                        
+                        const inputData = input[0]; // First channel
+                        
+                        // Simple decimation resampling (take every 3rd sample)
+                        for (let i = 0; i < inputData.length; i++) {
+                            this.buffer.push(inputData[i]);
+                            
+                            // When we have enough samples, decimate
+                            if (this.buffer.length >= this.ratio) {
+                                // Take sample at ratio interval (every 3rd sample)
+                                const sample = this.buffer[Math.floor(this.ratio / 2)];
+                                
+                                // Convert to Int16 little-endian
+                                const int16Sample = Math.max(-32768, Math.min(32767, Math.round(sample * 32767)));
+                                
+                                // Send in chunks of 480 samples (30ms at 16kHz)
+                                if (!this.outputBuffer) this.outputBuffer = [];
+                                this.outputBuffer.push(int16Sample);
+                                
+                                if (this.outputBuffer.length >= 480) {
+                                    // Convert to little-endian bytes
+                                    const bytes = new Uint8Array(this.outputBuffer.length * 2);
+                                    for (let j = 0; j < this.outputBuffer.length; j++) {
+                                        const sample = this.outputBuffer[j];
+                                        bytes[j * 2] = sample & 0xFF;        // Low byte
+                                        bytes[j * 2 + 1] = (sample >> 8) & 0xFF; // High byte
+                                    }
+                                    
+                                    // Send to main thread
+                                    this.port.postMessage({
+                                        samples: this.outputBuffer.length,
+                                        bytes: bytes,
+                                        sampleRate: this.outputSampleRate
+                                    });
+                                    
+                                    this.outputBuffer = [];
+                                }
+                                
+                                this.buffer = [];
+                            }
+                        }
+                        
+                        return true;
+                    }
+                }
+                
+                registerProcessor('audio-resampler-processor', AudioResamplerProcessor);
+                `;
+                
+                const blob = new Blob([workletCode], { type: 'application/javascript' });
+                return URL.createObjectURL(blob);
+            }
+            
+            sendAudioChunk(audioData) {
+                if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+                
+                // Convert bytes to base64
+                const base64 = btoa(String.fromCharCode(...audioData.bytes));
+                
+                const message = {
+                    type: "audio_chunk",
+                    seq: this.seq++,
+                    pcm16: base64,
+                    sampleRate: 16000,  // True sample rate after resampling
+                    timeMs: Date.now(),
+                    nchannels: 1        // Mono audio
+                };
+                
+                try {
+                    this.ws.send(JSON.stringify(message));
+                    this.stats.chunksSent++;
+                    
+                    // Log occasionally to avoid spam
+                    if (this.seq % 100 === 0) {
+                        this.log(`📡 Sent chunk ${this.seq} (${audioData.samples} samples, ${audioData.bytes.length} bytes)`);
+                    }
+                } catch (error) {
+                    this.log(`❌ Failed to send audio chunk: ${error}`, 'error');
+                }
+            }
+            
+            stopRecording() {
+                if (!this.isRecording) return;
+                
+                this.isRecording = false;
+                
+                // Clean up audio processing
+                if (this.processor) {
+                    this.processor.disconnect();
+                    this.processor = null;
+                }
+                
+                if (this.audioContext) {
+                    this.audioContext.close();
+                    this.audioContext = null;
+                }
+                
+                if (this.mediaStream) {
+                    this.mediaStream.getTracks().forEach(track => track.stop());
+                    this.mediaStream = null;
+                }
+                
+                // Send EOS signal
+                if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+                    this.ws.send(JSON.stringify({ type: "eos" }));
+                    this.log("📤 Sent EOS signal");
+                }
+                
+                this.updateStatus("Connected - Not recording", "connected");
+                this.startBtn.disabled = false;
+                this.stopBtn.disabled = true;
+                this.log("⏹️ Recording stopped");
+                this.updateStats();
+            }
+            
+            clearOutput() {
+                this.outputDiv.innerHTML = '';
+                this.log("🧹 Output cleared");
+            }
+        }
+        
+        // Initialize the client when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new VoiceStreamingClient();
+        });
+    </script>
+</body>
+</html>

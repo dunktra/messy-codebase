@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Real-Time Voice Client</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        button {
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .start-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .start-btn:hover {
+            background-color: #218838;
+        }
+        .stop-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+        .stop-btn:hover {
+            background-color: #c82333;
+        }
+        .status {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .status.connected {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status.recording {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .results {
+            margin-top: 30px;
+        }
+        .result-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border-left: 4px solid #007bff;
+        }
+        .asr-result {
+            border-left-color: #28a745;
+        }
+        .ser-result {
+            border-left-color: #ffc107;
+        }
+        .log-container {
+            margin-top: 30px;
+        }
+        .log-box {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .log-info { color: #68d391; }
+        .log-warn { color: #fbd38d; }
+        .log-error { color: #fc8181; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Fixed Real-Time Voice Client</h1>
+        
+        <div class="status" id="status">
+            Ready to connect
+        </div>
+        
+        <div class="controls">
+            <button class="start-btn" id="startBtn" onclick="startRecording()">
+                🎤 Start Recording
+            </button>
+            <button class="stop-btn" id="stopBtn" onclick="stopRecording()" disabled>
+                ⏹️ Stop Recording
+            </button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h4>Connection</h4>
+                <div class="stat-value" id="connectionStatus">Disconnected</div>
+            </div>
+            <div class="stat-card">
+                <h4>Chunks Sent</h4>
+                <div class="stat-value" id="chunkCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Queue Size</h4>
+                <div class="stat-value" id="queueSize">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Results</h4>
+                <div class="stat-value" id="resultCount">0</div>
+            </div>
+        </div>
+        
+        <div class="results">
+            <div class="result-section">
+                <h3>🎤 Speech Recognition Results</h3>
+                <div id="asrResults">No ASR results yet</div>
+            </div>
+            
+            <div class="result-section">
+                <h3>😊 Emotion Recognition Results</h3>
+                <div id="serResults">No SER results yet</div>
+            </div>
+        </div>
+        
+        <div class="log-container">
+            <h3>📋 Debug Log</h3>
+            <div class="log-box" id="logBox"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let ws = null;
+        let audioContext = null;
+        let mediaStream = null;
+        let audioWorkletNode = null;
+        let recording = false;
+        let chunkCount = 0;
+        let queueSize = 0;
+        let resultCount = 0;
+        let asrResults = [];
+        let serResults = [];
+        
+        // Logging
+        function log(level, message) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logBox = document.getElementById('logBox');
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${level}`;
+            entry.textContent = `[${timestamp}] ${level.toUpperCase()}: ${message}`;
+            logBox.appendChild(entry);
+            logBox.scrollTop = logBox.scrollHeight;
+            console.log(`[${level.toUpperCase()}] ${message}`);
+        }
+        
+        // UI updates
+        function updateStatus(message, className) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${className}`;
+        }
+        
+        function updateStats() {
+            document.getElementById('connectionStatus').textContent = ws ? 'Connected' : 'Disconnected';
+            document.getElementById('chunkCount').textContent = chunkCount;
+            document.getElementById('queueSize').textContent = queueSize;
+            document.getElementById('resultCount').textContent = resultCount;
+        }
+        
+        function addResult(type, result) {
+            resultCount++;
+            const container = document.getElementById(type + 'Results');
+            const item = document.createElement('div');
+            item.className = `result-item ${type}-result`;
+            
+            if (type === 'asr') {
+                asrResults.push(result);
+                item.innerHTML = `
+                    <strong>Text:</strong> "${result.text}"<br>
+                    <strong>Partial:</strong> ${result.partial || false}<br>
+                    <strong>Confidence:</strong> ${result.confidence || 'N/A'}<br>
+                    <small>Time: ${new Date().toLocaleTimeString()}</small>
+                `;
+            } else if (type === 'ser') {
+                serResults.push(result);
+                item.innerHTML = `
+                    <strong>Emotion:</strong> ${result.emotion}<br>
+                    <strong>Confidence:</strong> ${(result.confidence * 100).toFixed(1)}%<br>
+                    <small>Time: ${new Date().toLocaleTimeString()}</small>
+                `;
+            }
+            
+            container.appendChild(item);
+            updateStats();
+        }
+        
+        // WebSocket handling
+        function connectWebSocket() {
+            return new Promise((resolve, reject) => {
+                const wsUrl = 'ws://localhost:8000/voice';
+                log('info', `Connecting to: ${wsUrl}`);
+                
+                ws = new WebSocket(wsUrl);
+                
+                ws.onopen = () => {
+                    log('info', '✅ WebSocket connected');
+                    updateStatus('Connected - Ready to record', 'connected');
+                    
+                    // Send start message with proper session initiation
+                    ws.send(JSON.stringify({
+                        type: 'start',
+                        asr: true,
+                        ser: true,
+                        interim: true,
+                        sampleRate: 16000
+                    }));
+                    log('info', '📤 Sent start message');
+                    
+                    updateStats();
+                    resolve();
+                };
+                
+                ws.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        
+                        // Handle different message types
+                        switch (data.type) {
+                            case 'asr_result':
+                            case 'asr_interim':
+                            case 'asr.partial':
+                            case 'asr.final':
+                                log('info', `🎤 ASR: "${data.text}" (partial=${data.partial})`);
+                                addResult('asr', data);
+                                break;
+                                
+                            case 'ser_result':
+                            case 'ser.state':
+                            case 'ser.final':
+                                log('info', `😊 SER: ${data.emotion} (conf=${(data.confidence * 100).toFixed(1)}%)`);
+                                addResult('ser', data);
+                                break;
+                                
+                            case 'heartbeat':
+                                const stats = data.stats || {};
+                                queueSize = stats.queueSize || 0;
+                                const counters = stats.inferenceCounters || {};
+                                log('debug', `💓 Heartbeat: queue=${queueSize} ASR=${counters.asr_success}/${counters.asr_errors} SER=${counters.ser_success}/${counters.ser_errors}`);
+                                updateStats();
+                                break;
+                                
+                            case 'status':
+                                log('info', `📊 Status: ${data.message}`);
+                                break;
+                                
+                            case 'backpressure':
+                                log('warn', `🚨 Backpressure: ${data.message} (queue: ${data.queueSize})`);
+                                // Client should pause sending audio briefly
+                                break;
+                                
+                            case 'eos':
+                                log('info', `🏁 EOS: ${data.reason}`);
+                                break;
+                                
+                            case 'error':
+                                log('error', `❌ Server error: ${data.message}`);
+                                break;
+                                
+                            default:
+                                log('debug', `📥 Other: ${data.type}`);
+                        }
+                        
+                    } catch (e) {
+                        log('error', `Failed to parse message: ${e}`);
+                    }
+                };
+                
+                ws.onerror = (error) => {
+                    log('error', `❌ WebSocket error: ${error}`);
+                    reject(error);
+                };
+                
+                ws.onclose = (event) => {
+                    log('info', `🔚 WebSocket closed: ${event.code} - ${event.reason}`);
+                    updateStatus('Disconnected', 'error');
+                    updateStats();
+                    ws = null;
+                };
+            });
+        }
+        
+        // Fixed AudioWorklet implementation
+        async function startAudioCapture() {
+            try {
+                log('info', '🎤 Requesting microphone access...');
+                
+                // Request specific audio constraints for consistent processing
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        sampleRate: 48000,  // Let browser use native rate, we'll resample
+                        channelCount: 1,
+                        echoCancellation: true,
+                        noiseSuppression: false,  // Disable to preserve speech characteristics
+                        autoGainControl: false    // Disable to maintain consistent levels
+                    }
+                });
+                
+                log('info', '✅ Microphone access granted');
+                
+                // Create AudioContext with native sample rate (will be resampled in worklet)
+                audioContext = new AudioContext();
+                log('info', `🎵 AudioContext created - sample rate: ${audioContext.sampleRate}Hz`);
+                
+                // Load the enhanced PCM16 processor
+                await audioContext.audioWorklet.addModule('/Users/MAC/Downloads/voice/test/src/audio/worklets/enhanced-pcm16-processor.js');
+                log('info', '✅ AudioWorklet processor loaded');
+                
+                const source = audioContext.createMediaStreamSource(mediaStream);
+                audioWorkletNode = new AudioWorkletNode(audioContext, 'enhanced-pcm16-processor');
+                
+                // Handle audio chunks from worklet
+                audioWorkletNode.port.onmessage = (event) => {
+                    const { type, pcm16Buffer, samples, sampleRate, chunkNumber } = event.data;
+                    
+                    if (type === 'audio_chunk') {
+                        // Guard against invalid chunks during shutdown
+                        if (!pcm16Buffer || pcm16Buffer.byteLength === 0) {
+                            log('error', 'Invalid chunk data - ignoring');
+                            return;
+                        }
+                        
+                        chunkCount++;
+                        
+                        // Convert ArrayBuffer to base64 for transmission
+                        const uint8Array = new Uint8Array(pcm16Buffer);
+                        const base64Audio = btoa(String.fromCharCode(...uint8Array));
+                        
+                        // Send to server with proper metadata
+                        if (ws && ws.readyState === WebSocket.OPEN) {
+                            const message = {
+                                type: 'audio_chunk',
+                                seq: chunkCount,
+                                pcm16: base64Audio,
+                                sampleRate: 16000,  // True output rate after resampling
+                                timeMs: Date.now(),
+                                nchannels: 1        // True channel count
+                            };
+                            
+                            ws.send(JSON.stringify(message));
+                            
+                            if (chunkCount % 20 === 0) {  // Log every 20th chunk
+                                log('info', `📤 Sent chunk ${chunkCount} - ${samples} samples@16kHz`);
+                            }
+                        }
+                        
+                        updateStats();
+                    } else if (type === 'status') {
+                        log('info', `🎵 Worklet: ${event.data.message}`);
+                    }
+                };
+                
+                // Connect audio graph
+                source.connect(audioWorkletNode);
+                // Note: Don't connect to destination to avoid feedback
+                
+                // Start the processor
+                audioWorkletNode.port.postMessage({ command: 'start' });
+                
+                log('info', '✅ Audio capture started');
+                return true;
+                
+            } catch (error) {
+                log('error', `❌ Audio capture failed: ${error}`);
+                return false;
+            }
+        }
+        
+        function stopAudioCapture() {
+            if (audioWorkletNode) {
+                // Stop the processor cleanly
+                audioWorkletNode.port.postMessage({ command: 'stop' });
+                audioWorkletNode.disconnect();
+                audioWorkletNode = null;
+            }
+            
+            if (audioContext) {
+                audioContext.close();
+                audioContext = null;
+            }
+            
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                mediaStream = null;
+            }
+            
+            log('info', '🔇 Audio capture stopped');
+        }
+        
+        // Main control functions
+        async function startRecording() {
+            try {
+                document.getElementById('startBtn').disabled = true;
+                updateStatus('Starting...', 'recording');
+                
+                // Reset counters
+                chunkCount = 0;
+                queueSize = 0;
+                resultCount = 0;
+                asrResults = [];
+                serResults = [];
+                
+                // Clear previous results
+                document.getElementById('asrResults').innerHTML = 'No ASR results yet';
+                document.getElementById('serResults').innerHTML = 'No SER results yet';
+                
+                log('info', '🚀 Starting recording session...');
+                
+                // Connect WebSocket first
+                await connectWebSocket();
+                
+                // Start audio capture
+                const audioSuccess = await startAudioCapture();
+                
+                if (audioSuccess) {
+                    recording = true;
+                    updateStatus('🎤 Recording - Speak now!', 'recording');
+                    document.getElementById('stopBtn').disabled = false;
+                    log('info', '🎤 Recording started - speak clearly into your microphone');
+                } else {
+                    throw new Error('Failed to start audio capture');
+                }
+                
+            } catch (error) {
+                log('error', `❌ Failed to start recording: ${error}`);
+                updateStatus('Failed to start recording', 'error');
+                document.getElementById('startBtn').disabled = false;
+            }
+        }
+        
+        function stopRecording() {
+            if (!recording) return;
+            
+            log('info', '🛑 Stopping recording...');
+            recording = false;
+            
+            // Stop audio capture
+            stopAudioCapture();
+            
+            // Send EOS to server
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                log('info', `📤 Sending EOS after ${chunkCount} chunks`);
+                ws.send(JSON.stringify({ type: 'eos' }));
+            }
+            
+            updateStatus('Processing final results...', 'connected');
+            document.getElementById('stopBtn').disabled = true;
+            
+            // Re-enable start button after delay
+            setTimeout(() => {
+                document.getElementById('startBtn').disabled = false;
+                updateStatus('Ready to record again', 'connected');
+            }, 3000);
+            
+            log('info', `📊 Final stats: ${chunkCount} chunks sent, ${resultCount} results received`);
+        }
+        
+        // Initialize
+        window.addEventListener('load', () => {
+            log('info', '📄 Fixed Real-Time Voice Client loaded');
+            updateStats();
+        });
+        
+        // Cleanup
+        window.addEventListener('beforeunload', () => {
+            if (recording) {
+                stopRecording();
+            }
+            if (ws) {
+                ws.close();
+            }
+        });
+    </script>
+</body>
+</html>

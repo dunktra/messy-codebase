@@ -1,0 +1,762 @@
+2025-08-16 12:12:28,489 - __main__ - INFO - Starting server on 0.0.0.0:8000
+INFO:     Started server process [27922]
+INFO:     Waiting for application startup.
+2025-08-16 12:12:28,576 - main - INFO - Starting Emotion-Aware Voice Service v1.0
+2025-08-16 12:12:28,576 - src.config.manager - INFO - No GPU detected, using CPU profile
+2025-08-16 12:12:28,576 - main - INFO - Auto-detected profile: cpu
+2025-08-16 12:12:28,577 - src.config.manager - INFO - Loaded emotion mapping for 5 emotions
+2025-08-16 12:12:28,578 - src.config.manager - INFO - Loaded 2 voice configurations
+2025-08-16 12:12:28,578 - src.config.manager - INFO - Loaded 2 deployment profiles
+2025-08-16 12:12:28,578 - main - INFO - Warming up REST pipeline...
+2025-08-16 12:12:28,578 - src.config.manager - INFO - No GPU detected, using CPU profile
+2025-08-16 12:12:28,578 - src.pipeline.manager - INFO - 🚀 LAZY INITIALIZING voice pipeline with profile: cpu
+2025-08-16 12:12:28,579 - src.pipeline.manager - INFO - 🔧 Pipeline config created: VAD threshold=0.01
+2025-08-16 12:12:28,579 - src.pipeline.manager - INFO - 🎉 Pipeline configuration loaded in 0.00s (models will load on demand)
+2025-08-16 12:12:28,579 - src.api.routes - INFO - REST pipeline manager initialized
+2025-08-16 12:12:28,579 - main - INFO - REST pipeline warmed up successfully
+2025-08-16 12:12:28,579 - main - INFO - Warming up WebSocket pipeline...
+2025-08-16 12:12:28,579 - src.api.websocket - INFO - 🔧 Creating new WebSocket pipeline manager...
+2025-08-16 12:12:28,579 - src.config.manager - INFO - No GPU detected, using CPU profile
+2025-08-16 12:12:28,579 - src.api.websocket - INFO - 🔧 Using profile: cpu
+2025-08-16 12:12:28,579 - src.api.websocket - INFO - 🔧 Pipeline manager created, starting initialization...
+2025-08-16 12:12:28,579 - src.pipeline.manager - INFO - 🚀 LAZY INITIALIZING voice pipeline with profile: cpu
+2025-08-16 12:12:28,580 - src.pipeline.manager - INFO - 🔧 Pipeline config created: VAD threshold=0.01
+2025-08-16 12:12:28,580 - src.pipeline.manager - INFO - 🎉 Pipeline configuration loaded in 0.00s (models will load on demand)
+2025-08-16 12:12:28,580 - src.api.websocket - INFO - ✅ WebSocket pipeline manager initialized successfully
+2025-08-16 12:12:28,580 - main - INFO - WebSocket pipeline warmed up successfully
+2025-08-16 12:12:28,580 - main - INFO - Voice service startup completed successfully
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50075 - "WebSocket /voice?token=dev_token_12345&profile=cpu" [accepted]
+2025-08-16 12:12:43,985 - src.api.websocket - INFO - WebSocket connection established: 33a247f9-5425-4cf3-a259-08aae17635c3
+2025-08-16 12:12:43,985 - src.api.endpoints - INFO - Voice WebSocket connected: 33a247f9-5425-4cf3-a259-08aae17635c3
+INFO:     connection open
+2025-08-16 12:12:43,990 - src.api.websocket - INFO - 📥 WS RECV [33a247f9-5425-4cf3-a259-08aae17635c3]: eos - {'type': 'eos'}
+2025-08-16 12:12:43,990 - src.api.websocket - INFO - 🎯 EOS received for 33a247f9-5425-4cf3-a259-08aae17635c3 - Starting final processing
+2025-08-16 12:12:43,991 - src.api.websocket - INFO - 🎯 Pipeline config loaded: True
+2025-08-16 12:12:43,991 - src.api.websocket - INFO - 📊 Utterance complete for 33a247f9-5425-4cf3-a259-08aae17635c3: chunks=0, bytes=0, sample_rates={}
+2025-08-16 12:12:43,991 - src.api.websocket - INFO - 📊 Total audio received: 0ms before EOS
+2025-08-16 12:12:43,991 - src.pipeline.manager - INFO - 🎯 ⭐ PROCESSING end of speech signal
+2025-08-16 12:12:43,991 - src.pipeline.manager - INFO - 🎯 🔧 Ensuring models loaded for final processing...
+2025-08-16 12:12:43,991 - src.pipeline.manager - INFO - 🔧 Lazy loading ASR...
+2025-08-16 12:12:43,991 - src.pipeline.asr - INFO - Initializing ASR model: small on cpu
+2025-08-16 12:12:46,934 - src.pipeline.asr - INFO - ASR model initialized successfully
+2025-08-16 12:12:46,934 - src.pipeline.manager - INFO - ✅ ASR lazy loaded successfully in 2.94s
+2025-08-16 12:12:46,934 - src.pipeline.manager - INFO - 🎯 🎤 Processing final ASR at time 1755321166934
+2025-08-16 12:12:46,934 - src.pipeline.manager - INFO - 🎯 No final ASR result
+2025-08-16 12:12:46,935 - src.pipeline.manager - INFO - 🎯 ⚠️ No accumulated audio for emotion recognition, returning no_result
+2025-08-16 12:12:46,935 - src.api.websocket - INFO - 🎯 ✅ 📤 EOS processing yielded message 1: ser
+2025-08-16 12:12:46,935 - src.api.websocket - INFO - 📤 WS SEND: ser - emotion=no_result, confidence=0.00
+2025-08-16 12:12:46,936 - src.api.websocket - INFO - 🎯 ✅ 📨 EOS message 1 sent successfully
+2025-08-16 12:12:46,936 - src.pipeline.manager - INFO - 🎯 No final text for TTS generation
+2025-08-16 12:12:46,936 - src.pipeline.manager - INFO - 🎯 End of speech processing complete
+2025-08-16 12:12:46,936 - src.api.websocket - INFO - 🎯 ✅ EOS processing complete for 33a247f9-5425-4cf3-a259-08aae17635c3 - sent 1 messages
+2025-08-16 12:12:46,941 - src.api.endpoints - INFO - WebSocket client disconnected: 33a247f9-5425-4cf3-a259-08aae17635c3
+2025-08-16 12:12:46,941 - src.api.websocket - INFO - 📊 Final utterance stats for 33a247f9-5425-4cf3-a259-08aae17635c3: chunks=0, bytes=0, sample_rates={}
+2025-08-16 12:12:46,941 - src.api.websocket - INFO - WebSocket connection closed: 33a247f9-5425-4cf3-a259-08aae17635c3
+INFO:     connection closed
+2025-08-16 12:13:37,320 - src.api.auth - WARNING - Invalid WebSocket authentication token
+INFO:     127.0.0.1:50393 - "WebSocket /voice?token=default_dev_token&profile=cpu" 403
+2025-08-16 12:13:37,323 - src.api.websocket - INFO - WebSocket connection closed: b813399a-7f80-45a8-ac08-83cbccc90fe0
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50632 - "WebSocket /voice?token=dev_token_12345&profile=cpu" [accepted]
+2025-08-16 12:14:40,909 - src.api.websocket - INFO - WebSocket connection established: a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15
+2025-08-16 12:14:40,911 - src.api.endpoints - INFO - Voice WebSocket connected: a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15
+INFO:     connection open
+2025-08-16 12:14:40,930 - src.api.websocket - INFO - 📥 WS RECV [a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15]: chunk - pcm16_length=8536, timeMs=1755321280917, sampleRate=16000
+2025-08-16 12:14:40,931 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15
+2025-08-16 12:14:40,931 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755321280917, pcm16_length=8536
+2025-08-16 12:14:40,931 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 6400 bytes
+2025-08-16 12:14:40,931 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 6400 bytes, timestamp=1755321280917
+2025-08-16 12:14:40,931 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:14:40,932 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 6400 bytes, timestamp=1755321280917, max_amp=0.3024, samples=3200
+2025-08-16 12:14:40,933 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:14:40,933 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:14:40,933 - src.pipeline.manager - INFO - 🔧 Lazy loading VAD...
+Using cache found in /Users/MAC/.cache/torch/hub/snakers4_silero-vad_master
+2025-08-16 12:14:42,384 - src.pipeline.vad - INFO - VAD model initialized successfully
+2025-08-16 12:14:42,387 - src.pipeline.manager - INFO - ✅ VAD lazy loaded successfully in 1.45s
+2025-08-16 12:14:42,387 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:14:42,388 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 6400 bytes
+2025-08-16 12:14:42,389 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 3200 samples, 200ms, max_amp=0.3024, total_duration=200ms
+2025-08-16 12:14:43,055 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.039, threshold=0.01
+2025-08-16 12:14:43,056 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:14:43,057 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 1 chunks)
+2025-08-16 12:14:43,057 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=200ms, min_required=500ms
+2025-08-16 12:14:43,057 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 300ms more audio
+2025-08-16 12:14:43,057 - src.pipeline.manager - INFO - 🎙️ ⏳ Queueing chunks for SER - have 1/3 chunks
+2025-08-16 12:14:43,057 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:14:43,057 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:14:43,058 - src.api.websocket - INFO - 📥 WS RECV [a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15]: chunk - pcm16_length=8536, timeMs=1755321281421, sampleRate=16000
+2025-08-16 12:14:43,058 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15
+2025-08-16 12:14:43,058 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755321281421, pcm16_length=8536
+2025-08-16 12:14:43,058 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 6400 bytes
+2025-08-16 12:14:43,058 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 6400 bytes, timestamp=1755321281421
+2025-08-16 12:14:43,058 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:14:43,058 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 6400 bytes, timestamp=1755321281421, max_amp=0.3024, samples=3200
+2025-08-16 12:14:43,058 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:14:43,058 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:14:43,058 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:14:43,058 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 6400 bytes
+2025-08-16 12:14:43,059 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 3200 samples, 200ms, max_amp=0.3024, total_duration=400ms
+2025-08-16 12:14:43,065 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.033, threshold=0.01
+2025-08-16 12:14:43,065 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:14:43,066 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 2 chunks)
+2025-08-16 12:14:43,066 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=400ms, min_required=500ms
+2025-08-16 12:14:43,067 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 100ms more audio
+2025-08-16 12:14:43,067 - src.pipeline.manager - INFO - 🎙️ ⏳ Queueing chunks for SER - have 2/3 chunks
+2025-08-16 12:14:43,067 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:14:43,067 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:14:43,068 - src.api.websocket - INFO - 📥 WS RECV [a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15]: chunk - pcm16_length=12800, timeMs=1755321281528, sampleRate=16000
+2025-08-16 12:14:43,068 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15
+2025-08-16 12:14:43,069 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755321281528, pcm16_length=12800
+2025-08-16 12:14:43,069 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 9600 bytes
+2025-08-16 12:14:43,069 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 9600 bytes, timestamp=1755321281528
+2025-08-16 12:14:43,069 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:14:43,070 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 9600 bytes, timestamp=1755321281528, max_amp=0.3024, samples=4800
+2025-08-16 12:14:43,070 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:14:43,070 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:14:43,070 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:14:43,071 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 9600 bytes
+2025-08-16 12:14:43,071 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 4800 samples, 300ms, max_amp=0.3024, total_duration=700ms
+2025-08-16 12:14:43,082 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.018, threshold=0.01
+2025-08-16 12:14:43,082 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:14:43,082 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 3 chunks)
+2025-08-16 12:14:43,083 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=700ms, min_required=500ms
+2025-08-16 12:14:43,083 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 700ms of audio...
+2025-08-16 12:14:43,086 - faster_whisper - INFO - Processing audio with duration 00:00.300
+2025-08-16 12:14:59,654 - faster_whisper - INFO - Detected language 'en' with probability 0.52
+2025-08-16 12:15:18,512 - src.pipeline.manager - INFO - 🎙️ ✅ 🎤 ASR result: 'You' (partial=True)
+2025-08-16 12:15:18,512 - src.api.websocket - INFO - 🎙️ ✅ 📤 Pipeline yielded message 1: asr
+2025-08-16 12:15:18,512 - src.api.websocket - INFO - 📤 WS SEND: asr - text='You', partial=True
+2025-08-16 12:15:18,512 - src.api.websocket - INFO - 🎙️ ✅ 📨 Message 1 sent successfully
+2025-08-16 12:15:18,512 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 3 chunks
+2025-08-16 12:15:18,512 - src.pipeline.manager - INFO - 🎙️ 🔄 Starting SER lazy loading in background...
+2025-08-16 12:15:18,512 - src.pipeline.manager - INFO - 🎙️ 🔄 SER still loading, will process emotions on EOS
+2025-08-16 12:15:18,512 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:15:18,513 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 1 messages sent
+2025-08-16 12:15:18,513 - src.api.websocket - INFO - 📥 WS RECV [a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15]: chunk - pcm16_length=12800, timeMs=1755321282351, sampleRate=16000
+2025-08-16 12:15:18,513 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15
+2025-08-16 12:15:18,513 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755321282351, pcm16_length=12800
+2025-08-16 12:15:18,513 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 9600 bytes
+2025-08-16 12:15:18,513 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 9600 bytes, timestamp=1755321282351
+2025-08-16 12:15:18,513 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:15:18,513 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 9600 bytes, timestamp=1755321282351, max_amp=0.3024, samples=4800
+2025-08-16 12:15:18,513 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:15:18,513 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:15:18,513 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:15:18,513 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 9600 bytes
+2025-08-16 12:15:18,514 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 4800 samples, 300ms, max_amp=0.3024, total_duration=1000ms
+2025-08-16 12:15:18,520 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.014, threshold=0.01
+2025-08-16 12:15:18,520 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:15:18,520 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 4 chunks)
+2025-08-16 12:15:18,520 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=1000ms, min_required=500ms
+2025-08-16 12:15:18,520 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 1000ms of audio...
+2025-08-16 12:15:18,521 - faster_whisper - INFO - Processing audio with duration 00:00.600
+2025-08-16 12:15:18,523 - src.pipeline.manager - INFO - 🔧 Lazy loading SER...
+2025-08-16 12:15:18,523 - src.pipeline.ser - INFO - Initializing SER model: speechbrain/emotion-recognition-wav2vec2-IEMOCAP on cpu
+2025-08-16 12:15:36,636 - faster_whisper - INFO - Detected language 'en' with probability 0.52
+2025-08-16 12:15:36,819 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-08-16 12:15:36,822 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-08-16 12:15:36,822 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-08-16 12:15:36,825 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-08-16 12:15:38,245 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-08-16 12:15:38,245 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-08-16 12:15:38,248 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-08-16 12:15:38,248 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+/Users/MAC/Downloads/voice/src/pipeline/ser.py:53: UserWarning: Module 'speechbrain.pretrained' was deprecated, redirecting to 'speechbrain.inference'. Please update your script. This is a change from SpeechBrain 1.0. See: https://github.com/speechbrain/speechbrain/releases/tag/v1.0.0
+  from speechbrain.pretrained import EncoderClassifier
+2025-08-16 12:15:38,548 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:15:39,588 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:03,093 - src.pipeline.manager - INFO - 🎙️ ⚠️ ASR returned no result
+2025-08-16 12:16:03,094 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 4 chunks
+2025-08-16 12:16:03,095 - src.pipeline.manager - INFO - 🎙️ 🔄 Starting SER lazy loading in background...
+2025-08-16 12:16:03,095 - src.pipeline.manager - INFO - 🎙️ 🔄 SER still loading, will process emotions on EOS
+2025-08-16 12:16:03,095 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:16:03,095 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:16:03,095 - src.api.websocket - INFO - 📥 WS RECV [a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15]: chunk - pcm16_length=10668, timeMs=1755321282561, sampleRate=16000
+2025-08-16 12:16:03,096 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15
+2025-08-16 12:16:03,096 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755321282561, pcm16_length=10668
+2025-08-16 12:16:03,097 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 8000 bytes
+2025-08-16 12:16:03,097 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 8000 bytes, timestamp=1755321282561
+2025-08-16 12:16:03,097 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:16:03,097 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 8000 bytes, timestamp=1755321282561, max_amp=0.3024, samples=4000
+2025-08-16 12:16:03,097 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:16:03,097 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:16:03,097 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:16:03,098 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 8000 bytes
+2025-08-16 12:16:03,098 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 4000 samples, 250ms, max_amp=0.3024, total_duration=1250ms
+2025-08-16 12:16:03,107 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=False, confidence=0.009, threshold=0.01
+2025-08-16 12:16:03,107 - src.pipeline.manager - INFO - 🎙️ 🔇 Silence: 44587ms (need 1500ms for auto-EOS)
+2025-08-16 12:16:03,107 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:16:03,107 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:16:03,107 - src.api.websocket - INFO - 🎙️ ⏰ Auto-EOS triggered: 44587ms silence > 1500ms threshold
+2025-08-16 12:16:03,107 - src.pipeline.manager - INFO - 🎯 ⭐ PROCESSING end of speech signal
+2025-08-16 12:16:03,108 - src.pipeline.manager - INFO - 🎯 🔧 Ensuring models loaded for final processing...
+2025-08-16 12:16:03,108 - src.pipeline.manager - INFO - 🎯 🎤 Processing final ASR at time 1755321363108
+2025-08-16 12:16:03,109 - src.pipeline.manager - INFO - 🔧 Lazy loading SER...
+2025-08-16 12:16:03,110 - src.pipeline.ser - INFO - Initializing SER model: speechbrain/emotion-recognition-wav2vec2-IEMOCAP on cpu
+2025-08-16 12:16:03,111 - faster_whisper - INFO - Processing audio with duration 00:00.600
+2025-08-16 12:16:05,015 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:05,389 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+INFO:     connection closed
+2025-08-16 12:16:22,710 - faster_whisper - INFO - Detected language 'en' with probability 0.52
+2025-08-16 12:16:43,664 - src.pipeline.manager - INFO - 🎯 No final ASR result
+2025-08-16 12:16:43,664 - src.pipeline.manager - INFO - 🎯 🎭 Ensuring SER loaded for final emotion processing...
+2025-08-16 12:16:43,664 - src.pipeline.manager - INFO - 🔧 Lazy loading SER...
+2025-08-16 12:16:43,665 - src.pipeline.ser - INFO - Initializing SER model: speechbrain/emotion-recognition-wav2vec2-IEMOCAP on cpu
+2025-08-16 12:16:43,884 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:44,235 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/transformers/configuration_utils.py:306: UserWarning: Passing `gradient_checkpointing` to a config initialization is deprecated and will be removed in v5 Transformers. Using `model.gradient_checkpointing_enable()` instead, or if you are using the `Trainer` API, pass `gradient_checkpointing=True` in your `TrainingArguments`.
+  warnings.warn(
+2025-08-16 12:16:49,594 - speechbrain.lobes.models.huggingface_transformers.huggingface - WARNING - speechbrain.lobes.models.huggingface_transformers.huggingface - Wav2Vec2Model is frozen.
+2025-08-16 12:16:50,273 - speechbrain.lobes.models.huggingface_transformers.huggingface - WARNING - speechbrain.lobes.models.huggingface_transformers.huggingface - Wav2Vec2Model is frozen.
+2025-08-16 12:16:50,340 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-08-16 12:16:50,340 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-08-16 12:16:50,342 - speechbrain.utils.parameter_transfer - DEBUG - Fetching files for pretraining (no collection directory set)
+2025-08-16 12:16:50,344 - speechbrain.utils.fetching - INFO - Fetch wav2vec2.ckpt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:50,916 - speechbrain.utils.parameter_transfer - DEBUG - Fetching files for pretraining (no collection directory set)
+2025-08-16 12:16:50,917 - speechbrain.utils.fetching - INFO - Fetch wav2vec2.ckpt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:51,144 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["wav2vec2"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/wav2vec2.ckpt
+2025-08-16 12:16:51,145 - speechbrain.utils.fetching - INFO - Fetch model.ckpt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:51,194 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["wav2vec2"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/wav2vec2.ckpt
+2025-08-16 12:16:51,196 - speechbrain.utils.fetching - INFO - Fetch model.ckpt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:51,506 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["model"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/model.ckpt
+2025-08-16 12:16:51,506 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:51,509 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["model"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/model.ckpt
+2025-08-16 12:16:51,511 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:51,812 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 12:16:51,812 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: wav2vec2, model, label_encoder
+2025-08-16 12:16:51,813 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): wav2vec2 -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/wav2vec2.ckpt
+2025-08-16 12:16:51,812 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 12:16:51,814 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: wav2vec2, model, label_encoder
+2025-08-16 12:16:51,814 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): wav2vec2 -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/wav2vec2.ckpt
+2025-08-16 12:16:51,815 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): model -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/model.ckpt
+2025-08-16 12:16:51,815 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 12:16:51,813 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): model -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/model.ckpt
+2025-08-16 12:16:51,817 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 12:16:55,738 - speechbrain.lobes.models.huggingface_transformers.huggingface - WARNING - speechbrain.lobes.models.huggingface_transformers.huggingface - Wav2Vec2Model is frozen.
+2025-08-16 12:16:56,299 - speechbrain.utils.parameter_transfer - DEBUG - Fetching files for pretraining (no collection directory set)
+2025-08-16 12:16:56,300 - speechbrain.utils.fetching - INFO - Fetch wav2vec2.ckpt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:56,575 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["wav2vec2"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/wav2vec2.ckpt
+2025-08-16 12:16:56,575 - speechbrain.utils.fetching - INFO - Fetch model.ckpt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:56,920 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["model"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/model.ckpt
+2025-08-16 12:16:56,920 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 12:16:57,237 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 12:16:57,237 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: wav2vec2, model, label_encoder
+2025-08-16 12:16:57,237 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): wav2vec2 -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/wav2vec2.ckpt
+2025-08-16 12:16:57,237 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): model -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/model.ckpt
+2025-08-16 12:16:57,237 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+INFO:     127.0.0.1:50872 - "WebSocket /voice?token=dev_token_12345&profile=cpu" [accepted]
+2025-08-16 12:16:58,759 - src.api.websocket - INFO - WebSocket connection established: 9e93eb75-c425-4a10-b148-6fb7aba990a8
+2025-08-16 12:16:58,759 - src.api.endpoints - INFO - Voice WebSocket connected: 9e93eb75-c425-4a10-b148-6fb7aba990a8
+INFO:     connection open
+2025-08-16 12:17:01,220 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 12:17:01,227 - src.pipeline.ser - INFO - SER model initialized successfully
+2025-08-16 12:17:01,227 - src.pipeline.manager - INFO - ✅ SER lazy loaded successfully in 17.56s
+2025-08-16 12:17:01,227 - src.pipeline.manager - INFO - 🎯 🎭 Processing final emotion recognition with 4 audio chunks
+2025-08-16 12:17:01,228 - src.pipeline.manager - INFO - 🎭 SER processing: 16000 samples, 1000ms duration
+2025-08-16 12:17:01,229 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:17:01,229 - src.pipeline.manager - INFO - 🎯 ⚠️ Final SER confidence too low or no result, returning no_result
+2025-08-16 12:17:01,229 - src.api.websocket - INFO - 🎙️ ✅ 💬 Auto-EOS message 1: ser
+2025-08-16 12:17:01,229 - src.api.websocket - INFO - 📤 WS SEND: ser - emotion=no_result, confidence=0.00
+2025-08-16 12:17:01,230 - src.api.websocket - ERROR - Failed to send WebSocket message: 
+2025-08-16 12:17:01,230 - src.api.websocket - INFO - 🎙️ ✅ 📨 Auto-EOS message 1 sent successfully
+2025-08-16 12:17:01,230 - src.pipeline.manager - INFO - 🎯 No final text for TTS generation
+2025-08-16 12:17:01,230 - src.pipeline.manager - INFO - 🎯 End of speech processing complete
+2025-08-16 12:17:01,230 - src.api.websocket - INFO - 🎙️ ✅ Auto-EOS processing complete - 1 messages sent
+2025-08-16 12:17:01,230 - src.api.endpoints - ERROR - WebSocket message processing failed for a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15: WebSocket is not connected. Need to call "accept" first.
+2025-08-16 12:17:01,236 - src.api.endpoints - ERROR - Traceback (most recent call last):
+  File "/Users/MAC/Downloads/voice/src/api/endpoints.py", line 49, in websocket_voice_endpoint
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/starlette/websockets.py", line 117, in receive_text
+    raise RuntimeError('WebSocket is not connected. Need to call "accept" first.')
+RuntimeError: WebSocket is not connected. Need to call "accept" first.
+
+2025-08-16 12:17:01,237 - src.api.endpoints - ERROR - WebSocket connection error: Cannot call "send" once a close message has been sent.
+2025-08-16 12:17:01,237 - src.api.websocket - INFO - 📊 Final utterance stats for a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15: chunks=5, bytes=40000, sample_rates={16000: 5}
+2025-08-16 12:17:01,237 - src.api.websocket - INFO - WebSocket connection closed: a0e4fa8c-48d2-43c9-a11d-79f94ed3ab15
+2025-08-16 12:17:01,237 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 12:17:01,244 - src.pipeline.ser - INFO - SER model initialized successfully
+2025-08-16 12:17:01,246 - src.pipeline.manager - INFO - ✅ SER lazy loaded successfully in 102.72s
+2025-08-16 12:17:01,247 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 12:17:01,253 - src.pipeline.ser - INFO - SER model initialized successfully
+2025-08-16 12:17:01,253 - src.pipeline.manager - INFO - ✅ SER lazy loaded successfully in 58.14s
+2025-08-16 12:21:57,395 - src.api.endpoints - INFO - WebSocket client disconnected: 9e93eb75-c425-4a10-b148-6fb7aba990a8
+2025-08-16 12:21:57,398 - src.api.websocket - INFO - 📊 Final utterance stats for 9e93eb75-c425-4a10-b148-6fb7aba990a8: chunks=0, bytes=0, sample_rates={}
+2025-08-16 12:21:57,399 - src.api.websocket - INFO - WebSocket connection closed: 9e93eb75-c425-4a10-b148-6fb7aba990a8
+INFO:     connection closed
+INFO:     127.0.0.1:53215 - "WebSocket /voice?token=dev_token_12345&profile=cpu" [accepted]
+2025-08-16 12:31:24,355 - src.api.websocket - INFO - WebSocket connection established: ff97b0eb-d148-4424-a0af-86fcd1cc1880
+2025-08-16 12:31:24,355 - src.api.endpoints - INFO - Voice WebSocket connected: ff97b0eb-d148-4424-a0af-86fcd1cc1880
+INFO:     connection open
+2025-08-16 12:31:24,359 - src.api.endpoints - INFO - WebSocket client disconnected: ff97b0eb-d148-4424-a0af-86fcd1cc1880
+2025-08-16 12:31:24,359 - src.api.websocket - INFO - 📊 Final utterance stats for ff97b0eb-d148-4424-a0af-86fcd1cc1880: chunks=0, bytes=0, sample_rates={}
+2025-08-16 12:31:24,359 - src.api.websocket - INFO - WebSocket connection closed: ff97b0eb-d148-4424-a0af-86fcd1cc1880
+INFO:     connection closed
+INFO:     127.0.0.1:53491 - "WebSocket /voice?token=dev_token_12345&profile=cpu" [accepted]
+2025-08-16 12:33:00,639 - src.api.websocket - INFO - WebSocket connection established: 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:00,639 - src.api.endpoints - INFO - Voice WebSocket connected: 80d8d153-f8f5-48b4-964e-896f347201ca
+INFO:     connection open
+2025-08-16 12:33:00,674 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322380645, sampleRate=16000
+2025-08-16 12:33:00,675 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:00,675 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322380645, pcm16_length=2668
+2025-08-16 12:33:00,675 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:00,676 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322380645
+2025-08-16 12:33:00,676 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:00,676 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322380645, max_amp=0.0518, samples=1000
+2025-08-16 12:33:00,676 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:00,676 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:00,676 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:00,676 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:00,676 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.0518, total_duration=62ms
+2025-08-16 12:33:00,680 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.076, threshold=0.01
+2025-08-16 12:33:00,680 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:00,680 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 1 chunks)
+2025-08-16 12:33:00,680 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=62ms, min_required=500ms
+2025-08-16 12:33:00,680 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 438ms more audio
+2025-08-16 12:33:00,680 - src.pipeline.manager - INFO - 🎙️ ⏳ Queueing chunks for SER - have 1/3 chunks
+2025-08-16 12:33:00,680 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:00,680 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:00,840 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322380709, sampleRate=16000
+2025-08-16 12:33:00,841 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:00,841 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322380709, pcm16_length=2668
+2025-08-16 12:33:00,841 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:00,842 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322380709
+2025-08-16 12:33:00,842 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:00,842 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322380709, max_amp=0.0630, samples=1000
+2025-08-16 12:33:00,842 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:00,843 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:00,843 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:00,843 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:00,843 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.0630, total_duration=124ms
+2025-08-16 12:33:00,847 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.112, threshold=0.01
+2025-08-16 12:33:00,847 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:00,847 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 2 chunks)
+2025-08-16 12:33:00,847 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=124ms, min_required=500ms
+2025-08-16 12:33:00,847 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 376ms more audio
+2025-08-16 12:33:00,848 - src.pipeline.manager - INFO - 🎙️ ⏳ Queueing chunks for SER - have 2/3 chunks
+2025-08-16 12:33:00,848 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:00,848 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:01,044 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322380772, sampleRate=16000
+2025-08-16 12:33:01,044 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:01,044 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322380772, pcm16_length=2668
+2025-08-16 12:33:01,044 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:01,044 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322380772
+2025-08-16 12:33:01,044 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:01,045 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322380772, max_amp=0.0762, samples=1000
+2025-08-16 12:33:01,045 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:01,045 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:01,045 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:01,045 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:01,045 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.0762, total_duration=186ms
+2025-08-16 12:33:01,046 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.062, threshold=0.01
+2025-08-16 12:33:01,046 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:01,046 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 3 chunks)
+2025-08-16 12:33:01,046 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=186ms, min_required=500ms
+2025-08-16 12:33:01,046 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 314ms more audio
+2025-08-16 12:33:01,046 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 3 chunks
+2025-08-16 12:33:01,046 - src.pipeline.manager - INFO - 🎭 SER processing: 3000 samples, 187ms duration
+2025-08-16 12:33:01,046 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:01,047 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:01,047 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:01,200 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322380836, sampleRate=16000
+2025-08-16 12:33:01,200 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:01,200 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322380836, pcm16_length=2668
+2025-08-16 12:33:01,200 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:01,201 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322380836
+2025-08-16 12:33:01,201 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:01,201 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322380836, max_amp=0.0840, samples=1000
+2025-08-16 12:33:01,201 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:01,201 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:01,201 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:01,201 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:01,202 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.0840, total_duration=248ms
+2025-08-16 12:33:01,208 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.039, threshold=0.01
+2025-08-16 12:33:01,208 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:01,208 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 4 chunks)
+2025-08-16 12:33:01,208 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=248ms, min_required=500ms
+2025-08-16 12:33:01,208 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 252ms more audio
+2025-08-16 12:33:01,208 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 4 chunks
+2025-08-16 12:33:01,209 - src.pipeline.manager - INFO - 🎭 SER processing: 4000 samples, 250ms duration
+2025-08-16 12:33:01,209 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:01,209 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:01,209 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:01,368 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322380898, sampleRate=16000
+2025-08-16 12:33:01,369 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:01,369 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322380898, pcm16_length=2668
+2025-08-16 12:33:01,369 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:01,369 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322380898
+2025-08-16 12:33:01,369 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:01,369 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322380898, max_amp=0.0981, samples=1000
+2025-08-16 12:33:01,369 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:01,369 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:01,369 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:01,369 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:01,369 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.0981, total_duration=310ms
+2025-08-16 12:33:01,374 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.033, threshold=0.01
+2025-08-16 12:33:01,374 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:01,374 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 5 chunks)
+2025-08-16 12:33:01,374 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=310ms, min_required=500ms
+2025-08-16 12:33:01,374 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 190ms more audio
+2025-08-16 12:33:01,374 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 5 chunks
+2025-08-16 12:33:01,375 - src.pipeline.manager - INFO - 🎭 SER processing: 5000 samples, 312ms duration
+2025-08-16 12:33:01,375 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:01,375 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:01,375 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:01,538 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322380962, sampleRate=16000
+2025-08-16 12:33:01,538 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:01,538 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322380962, pcm16_length=2668
+2025-08-16 12:33:01,538 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:01,538 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322380962
+2025-08-16 12:33:01,538 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:01,539 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322380962, max_amp=0.2965, samples=1000
+2025-08-16 12:33:01,539 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:01,539 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:01,539 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:01,539 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:01,539 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.2965, total_duration=372ms
+2025-08-16 12:33:01,543 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.434, threshold=0.01
+2025-08-16 12:33:01,543 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:01,543 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 6 chunks)
+2025-08-16 12:33:01,544 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=372ms, min_required=500ms
+2025-08-16 12:33:01,544 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 128ms more audio
+2025-08-16 12:33:01,544 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 6 chunks
+2025-08-16 12:33:01,544 - src.pipeline.manager - INFO - 🎭 SER processing: 6000 samples, 375ms duration
+2025-08-16 12:33:01,544 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:01,544 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:01,544 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:01,707 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381025, sampleRate=16000
+2025-08-16 12:33:01,707 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:01,707 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381025, pcm16_length=2668
+2025-08-16 12:33:01,708 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:01,708 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381025
+2025-08-16 12:33:01,708 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:01,708 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381025, max_amp=0.2968, samples=1000
+2025-08-16 12:33:01,708 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:01,708 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:01,708 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:01,709 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:01,709 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.2968, total_duration=434ms
+2025-08-16 12:33:01,712 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.290, threshold=0.01
+2025-08-16 12:33:01,712 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:01,712 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 7 chunks)
+2025-08-16 12:33:01,712 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=434ms, min_required=500ms
+2025-08-16 12:33:01,712 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 66ms more audio
+2025-08-16 12:33:01,712 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 7 chunks
+2025-08-16 12:33:01,713 - src.pipeline.manager - INFO - 🎭 SER processing: 7000 samples, 437ms duration
+2025-08-16 12:33:01,713 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:01,713 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:01,713 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:01,875 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381088, sampleRate=16000
+2025-08-16 12:33:01,875 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:01,875 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381088, pcm16_length=2668
+2025-08-16 12:33:01,875 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:01,875 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381088
+2025-08-16 12:33:01,875 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:01,875 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381088, max_amp=0.2975, samples=1000
+2025-08-16 12:33:01,876 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:01,876 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:01,876 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:01,876 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:01,876 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.2975, total_duration=496ms
+2025-08-16 12:33:01,878 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.121, threshold=0.01
+2025-08-16 12:33:01,878 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:01,878 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 8 chunks)
+2025-08-16 12:33:01,879 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=496ms, min_required=500ms
+2025-08-16 12:33:01,879 - src.pipeline.manager - INFO - 🎙️ ⏳ Skipping ASR - need 4ms more audio
+2025-08-16 12:33:01,879 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 8 chunks
+2025-08-16 12:33:01,879 - src.pipeline.manager - INFO - 🎭 SER processing: 8000 samples, 500ms duration
+2025-08-16 12:33:01,880 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:01,880 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:01,880 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:01,880 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:02,044 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381150, sampleRate=16000
+2025-08-16 12:33:02,044 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:02,044 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381150, pcm16_length=2668
+2025-08-16 12:33:02,044 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:02,044 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381150
+2025-08-16 12:33:02,044 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:02,045 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381150, max_amp=0.3039, samples=1000
+2025-08-16 12:33:02,045 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:02,045 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:02,045 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:02,045 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:02,045 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3039, total_duration=558ms
+2025-08-16 12:33:02,048 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.173, threshold=0.01
+2025-08-16 12:33:02,049 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:02,049 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 9 chunks)
+2025-08-16 12:33:02,049 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=558ms, min_required=500ms
+2025-08-16 12:33:02,049 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 558ms of audio...
+2025-08-16 12:33:02,049 - src.pipeline.manager - INFO - 🎙️ ⚠️ ASR returned no result
+2025-08-16 12:33:02,049 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 9 chunks
+2025-08-16 12:33:02,049 - src.pipeline.manager - INFO - 🎭 SER processing: 9000 samples, 562ms duration
+2025-08-16 12:33:02,050 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:02,050 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:02,050 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:02,050 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:02,213 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381213, sampleRate=16000
+2025-08-16 12:33:02,213 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:02,213 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381213, pcm16_length=2668
+2025-08-16 12:33:02,213 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:02,214 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381213
+2025-08-16 12:33:02,214 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:02,214 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381213, max_amp=0.3071, samples=1000
+2025-08-16 12:33:02,214 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:02,214 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:02,214 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:02,214 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:02,214 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3071, total_duration=620ms
+2025-08-16 12:33:02,217 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.077, threshold=0.01
+2025-08-16 12:33:02,217 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:02,217 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 10 chunks)
+2025-08-16 12:33:02,217 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=620ms, min_required=500ms
+2025-08-16 12:33:02,217 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 620ms of audio...
+2025-08-16 12:33:02,217 - src.pipeline.manager - INFO - 🎙️ ⚠️ ASR returned no result
+2025-08-16 12:33:02,218 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 10 chunks
+2025-08-16 12:33:02,218 - src.pipeline.manager - INFO - 🎭 SER processing: 10000 samples, 625ms duration
+2025-08-16 12:33:02,218 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:02,218 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:02,218 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:02,218 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:02,381 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381276, sampleRate=16000
+2025-08-16 12:33:02,382 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:02,382 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381276, pcm16_length=2668
+2025-08-16 12:33:02,382 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:02,382 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381276
+2025-08-16 12:33:02,382 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:02,382 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381276, max_amp=0.3049, samples=1000
+2025-08-16 12:33:02,382 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:02,382 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:02,383 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:02,383 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:02,383 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3049, total_duration=682ms
+2025-08-16 12:33:02,385 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.044, threshold=0.01
+2025-08-16 12:33:02,385 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:02,385 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 11 chunks)
+2025-08-16 12:33:02,385 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=682ms, min_required=500ms
+2025-08-16 12:33:02,385 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 682ms of audio...
+2025-08-16 12:33:02,386 - src.pipeline.manager - INFO - 🎙️ ⚠️ ASR returned no result
+2025-08-16 12:33:02,386 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 11 chunks
+2025-08-16 12:33:02,386 - src.pipeline.manager - INFO - 🎭 SER processing: 11000 samples, 687ms duration
+2025-08-16 12:33:02,386 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:02,386 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:02,386 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:02,386 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:02,549 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381339, sampleRate=16000
+2025-08-16 12:33:02,549 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:02,549 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381339, pcm16_length=2668
+2025-08-16 12:33:02,549 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:02,550 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381339
+2025-08-16 12:33:02,550 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:02,550 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381339, max_amp=0.3208, samples=1000
+2025-08-16 12:33:02,550 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:02,550 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:02,550 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:02,550 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:02,550 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3208, total_duration=744ms
+2025-08-16 12:33:02,552 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.031, threshold=0.01
+2025-08-16 12:33:02,553 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:02,553 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 12 chunks)
+2025-08-16 12:33:02,553 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=744ms, min_required=500ms
+2025-08-16 12:33:02,553 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 744ms of audio...
+2025-08-16 12:33:02,554 - src.pipeline.manager - INFO - 🎙️ ⚠️ ASR returned no result
+2025-08-16 12:33:02,554 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 12 chunks
+2025-08-16 12:33:02,554 - src.pipeline.manager - INFO - 🎭 SER processing: 12000 samples, 750ms duration
+2025-08-16 12:33:02,554 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:02,554 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:02,554 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:02,554 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:02,717 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381403, sampleRate=16000
+2025-08-16 12:33:02,717 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:02,717 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381403, pcm16_length=2668
+2025-08-16 12:33:02,717 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:02,717 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381403
+2025-08-16 12:33:02,718 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:02,718 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381403, max_amp=0.3095, samples=1000
+2025-08-16 12:33:02,718 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:02,718 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:02,718 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:02,718 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:02,718 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3095, total_duration=806ms
+2025-08-16 12:33:02,719 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.022, threshold=0.01
+2025-08-16 12:33:02,719 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:02,719 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 13 chunks)
+2025-08-16 12:33:02,719 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=806ms, min_required=500ms
+2025-08-16 12:33:02,719 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 806ms of audio...
+2025-08-16 12:33:02,719 - src.pipeline.manager - INFO - 🎙️ ⚠️ ASR returned no result
+2025-08-16 12:33:02,719 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 13 chunks
+2025-08-16 12:33:02,719 - src.pipeline.manager - INFO - 🎭 SER processing: 13000 samples, 812ms duration
+2025-08-16 12:33:02,720 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:02,720 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:02,720 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:02,720 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:02,885 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381466, sampleRate=16000
+2025-08-16 12:33:02,885 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:02,885 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381466, pcm16_length=2668
+2025-08-16 12:33:02,885 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:02,885 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381466
+2025-08-16 12:33:02,885 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:02,885 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381466, max_amp=0.3321, samples=1000
+2025-08-16 12:33:02,885 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:02,886 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:02,886 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:02,886 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:02,886 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3321, total_duration=868ms
+2025-08-16 12:33:02,887 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.019, threshold=0.01
+2025-08-16 12:33:02,887 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:02,887 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 14 chunks)
+2025-08-16 12:33:02,887 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=868ms, min_required=500ms
+2025-08-16 12:33:02,887 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 868ms of audio...
+2025-08-16 12:33:02,888 - faster_whisper - INFO - Processing audio with duration 00:00.375
+2025-08-16 12:33:15,659 - faster_whisper - INFO - Detected language 'en' with probability 0.45
+2025-08-16 12:33:27,701 - src.pipeline.manager - INFO - 🎙️ ✅ 🎤 ASR result: 'you' (partial=True)
+2025-08-16 12:33:27,701 - src.api.websocket - INFO - 🎙️ ✅ 📤 Pipeline yielded message 1: asr
+2025-08-16 12:33:27,702 - src.api.websocket - INFO - 📤 WS SEND: asr - text='you', partial=True
+2025-08-16 12:33:27,702 - src.api.websocket - INFO - 🎙️ ✅ 📨 Message 1 sent successfully
+2025-08-16 12:33:27,702 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 14 chunks
+2025-08-16 12:33:27,702 - src.pipeline.manager - INFO - 🎭 SER processing: 14000 samples, 875ms duration
+2025-08-16 12:33:27,704 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:27,705 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:27,705 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:27,705 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 1 messages sent
+2025-08-16 12:33:27,705 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381528, sampleRate=16000
+2025-08-16 12:33:27,705 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:27,705 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381528, pcm16_length=2668
+2025-08-16 12:33:27,705 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:27,705 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381528
+2025-08-16 12:33:27,705 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:27,705 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381528, max_amp=0.3124, samples=1000
+2025-08-16 12:33:27,705 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:27,705 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:27,706 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:27,706 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:27,706 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3124, total_duration=930ms
+2025-08-16 12:33:27,707 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.015, threshold=0.01
+2025-08-16 12:33:27,707 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:27,707 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 15 chunks)
+2025-08-16 12:33:27,708 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=930ms, min_required=500ms
+2025-08-16 12:33:27,708 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 930ms of audio...
+2025-08-16 12:33:27,708 - src.pipeline.manager - INFO - 🎙️ ⚠️ ASR returned no result
+2025-08-16 12:33:27,708 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 15 chunks
+2025-08-16 12:33:27,708 - src.pipeline.manager - INFO - 🎭 SER processing: 15000 samples, 937ms duration
+2025-08-16 12:33:27,708 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:27,708 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:27,708 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:27,708 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:27,709 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381591, sampleRate=16000
+2025-08-16 12:33:27,709 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:27,709 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381591, pcm16_length=2668
+2025-08-16 12:33:27,709 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:27,709 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381591
+2025-08-16 12:33:27,709 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:27,709 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381591, max_amp=0.3293, samples=1000
+2025-08-16 12:33:27,709 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:27,709 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:27,709 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:27,710 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:27,710 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3293, total_duration=992ms
+2025-08-16 12:33:27,711 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.011, threshold=0.01
+2025-08-16 12:33:27,711 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:27,711 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 16 chunks)
+2025-08-16 12:33:27,711 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=992ms, min_required=500ms
+2025-08-16 12:33:27,711 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 992ms of audio...
+2025-08-16 12:33:27,711 - src.pipeline.manager - INFO - 🎙️ ⚠️ ASR returned no result
+2025-08-16 12:33:27,711 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 16 chunks
+2025-08-16 12:33:27,712 - src.pipeline.manager - INFO - 🎭 SER processing: 16000 samples, 1000ms duration
+2025-08-16 12:33:27,712 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:27,712 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:27,712 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:27,712 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:27,712 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381654, sampleRate=16000
+2025-08-16 12:33:27,712 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:27,712 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381654, pcm16_length=2668
+2025-08-16 12:33:27,712 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:27,712 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381654
+2025-08-16 12:33:27,712 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:27,713 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381654, max_amp=0.3286, samples=1000
+2025-08-16 12:33:27,713 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:27,713 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:27,713 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:27,713 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:27,713 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3286, total_duration=1054ms
+2025-08-16 12:33:27,714 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=False, confidence=0.010, threshold=0.01
+2025-08-16 12:33:27,714 - src.pipeline.manager - INFO - 🎙️ 🔇 Silence: 3ms (need 1500ms for auto-EOS)
+2025-08-16 12:33:27,714 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:27,714 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:27,715 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381717, sampleRate=16000
+2025-08-16 12:33:27,715 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:27,715 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381717, pcm16_length=2668
+2025-08-16 12:33:27,715 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:27,715 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381717
+2025-08-16 12:33:27,715 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:27,715 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381717, max_amp=0.3419, samples=1000
+2025-08-16 12:33:27,715 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:27,715 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:27,715 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:27,715 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:27,715 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3419, total_duration=1116ms
+2025-08-16 12:33:27,716 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.012, threshold=0.01
+2025-08-16 12:33:27,716 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:27,716 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 17 chunks)
+2025-08-16 12:33:27,716 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=1054ms, min_required=500ms
+2025-08-16 12:33:27,716 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 1054ms of audio...
+2025-08-16 12:33:27,716 - src.pipeline.manager - INFO - 🎙️ ⚠️ ASR returned no result
+2025-08-16 12:33:27,716 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 17 chunks
+2025-08-16 12:33:27,716 - src.pipeline.manager - INFO - 🎭 SER processing: 17000 samples, 1062ms duration
+2025-08-16 12:33:27,717 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:27,717 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:27,717 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:27,718 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 12:33:27,718 - src.api.websocket - INFO - 📥 WS RECV [80d8d153-f8f5-48b4-964e-896f347201ca]: chunk - pcm16_length=2668, timeMs=1755322381779, sampleRate=16000
+2025-08-16 12:33:27,718 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 80d8d153-f8f5-48b4-964e-896f347201ca
+2025-08-16 12:33:27,718 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755322381779, pcm16_length=2668
+2025-08-16 12:33:27,718 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 2000 bytes
+2025-08-16 12:33:27,718 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 2000 bytes, timestamp=1755322381779
+2025-08-16 12:33:27,718 - src.api.websocket - INFO - 🎙️ 🚀 Sending chunk to pipeline...
+2025-08-16 12:33:27,718 - src.pipeline.manager - INFO - 🎙️ 🔄 QUEUING audio chunk: 2000 bytes, timestamp=1755322381779, max_amp=0.3461, samples=1000
+2025-08-16 12:33:27,718 - src.pipeline.manager - INFO - 🎙️ 🚀 STARTING chunk queue processing: 1 chunks queued
+2025-08-16 12:33:27,718 - src.pipeline.manager - INFO - 🎙️ 🚀 TRIGGERING lazy loading with first chunk...
+2025-08-16 12:33:27,718 - src.pipeline.manager - INFO - 🎙️ ✅ Essential models loaded, processing queued chunks...
+2025-08-16 12:33:27,718 - src.pipeline.manager - INFO - 🎙️ 📊 PROCESSING queued chunk 1/1: 2000 bytes
+2025-08-16 12:33:27,718 - src.pipeline.manager - INFO - 🎙️ 🔍 PROCESSING chunk: 1000 samples, 62ms, max_amp=0.3461, total_duration=1178ms
+2025-08-16 12:33:27,719 - src.pipeline.manager - INFO - 🎙️ 📊 VAD result: is_speech=True, confidence=0.015, threshold=0.01
+2025-08-16 12:33:27,719 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 12:33:27,719 - src.pipeline.manager - INFO - 🎙️ 📊 Added chunk to buffer (buffer has 18 chunks)
+2025-08-16 12:33:27,719 - src.pipeline.manager - INFO - 🎙️ 🎤 ASR timing check: accumulated=1116ms, min_required=500ms
+2025-08-16 12:33:27,719 - src.pipeline.manager - INFO - 🎙️ 🎤 Step 3: Running ASR with 1116ms of audio...
+2025-08-16 12:33:27,719 - faster_whisper - INFO - Processing audio with duration 00:00.625
+2025-08-16 12:33:37,984 - faster_whisper - INFO - Detected language 'en' with probability 0.39
+2025-08-16 12:33:47,961 - src.pipeline.manager - INFO - 🎙️ ✅ 🎤 ASR result: 'you' (partial=True)
+2025-08-16 12:33:47,962 - src.api.websocket - INFO - 🎙️ ✅ 📤 Pipeline yielded message 1: asr
+2025-08-16 12:33:47,962 - src.api.websocket - INFO - 📤 WS SEND: asr - text='you', partial=True
+2025-08-16 12:33:47,962 - src.api.websocket - ERROR - Failed to send WebSocket message: 
+2025-08-16 12:33:47,963 - src.api.websocket - INFO - 🎙️ ✅ 📨 Message 1 sent successfully
+2025-08-16 12:33:47,963 - src.pipeline.manager - INFO - 🎙️ 🎭 Step 4: Queuing emotion recognition for 18 chunks
+2025-08-16 12:33:47,963 - src.pipeline.manager - INFO - 🎭 SER processing: 18000 samples, 1125ms duration
+2025-08-16 12:33:47,964 - src.pipeline.ser - ERROR - Emotion recognition failed: 'ModuleDict' object has no attribute 'compute_features'
+2025-08-16 12:33:47,964 - src.pipeline.manager - INFO - 🎙️ ⚠️ SER confidence too low, suppressing result
+2025-08-16 12:33:47,964 - src.pipeline.manager - INFO - 🎙️ ✅ Completed processing 1 queued chunks
+2025-08-16 12:33:47,964 - src.api.websocket - INFO - 🎙️ ✅ Pipeline processing complete for chunk - 1 messages sent
+2025-08-16 12:33:47,964 - src.api.endpoints - ERROR - WebSocket message processing failed for 80d8d153-f8f5-48b4-964e-896f347201ca: WebSocket is not connected. Need to call "accept" first.
+2025-08-16 12:33:47,965 - src.api.endpoints - ERROR - Traceback (most recent call last):
+  File "/Users/MAC/Downloads/voice/src/api/endpoints.py", line 49, in websocket_voice_endpoint
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/starlette/websockets.py", line 117, in receive_text
+    raise RuntimeError('WebSocket is not connected. Need to call "accept" first.')
+RuntimeError: WebSocket is not connected. Need to call "accept" first.
+
+2025-08-16 12:33:47,965 - src.api.endpoints - ERROR - WebSocket connection error: Cannot call "send" once a close message has been sent.
+2025-08-16 12:33:47,965 - src.api.websocket - INFO - 📊 Final utterance stats for 80d8d153-f8f5-48b4-964e-896f347201ca: chunks=19, bytes=38000, sample_rates={16000: 19}
+2025-08-16 12:33:47,965 - src.api.websocket - INFO - WebSocket connection closed: 80d8d153-f8f5-48b4-964e-896f347201ca
+INFO:     connection closed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2025-08-17 11:51:35,380 - main - INFO - Shutting down voice service
+INFO:     Application shutdown complete.
+INFO:     Finished server process [27922]
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

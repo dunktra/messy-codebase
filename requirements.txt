@@ -1,0 +1,39 @@
+# Core FastAPI and server dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+websockets==12.0
+python-multipart==0.0.6
+pydantic==2.5.0
+
+# Audio processing and ML dependencies
+torch>=2.4.0
+torchaudio>=2.4.0
+numpy>=1.26.0
+scipy>=1.11.0
+librosa>=0.10.0
+
+# Voice Activity Detection
+silero-vad==5.1.2
+
+# Speech Recognition
+faster-whisper==0.10.0
+
+# Speech Emotion Recognition
+speechbrain>=0.5.16
+transformers>=4.36.0
+
+# TTS - Chatterbox dependencies
+chatterbox-tts
+
+# Development and testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2
+
+# Audio utilities
+soundfile==0.12.1
+pyaudio==0.2.11
+
+# Configuration and utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1

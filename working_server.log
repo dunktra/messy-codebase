@@ -1,0 +1,27 @@
+2025-08-16 00:45:20,910 - __main__ - INFO - 🚀 Starting minimal voice server on port 8000...
+INFO:     Started server process [21864]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51216 - "WebSocket /voice?token=dev_token_12345&profile=cpu" [accepted]
+2025-08-16 00:45:43,907 - __main__ - INFO - ✅ WebSocket connected: conn_1755279943904
+2025-08-16 00:45:43,907 - __main__ - INFO - 🔧 Loading models on first connection...
+2025-08-16 00:45:43,907 - __main__ - INFO - 🔧 Loading VAD model...
+Using cache found in /Users/MAC/.cache/torch/hub/snakers4_silero-vad_master
+2025-08-16 00:45:50,516 - __main__ - INFO - ✅ VAD model loaded
+2025-08-16 00:45:50,516 - __main__ - INFO - 🔧 Loading ASR model...
+2025-08-16 00:45:53,150 - __main__ - INFO - ✅ ASR model loaded
+2025-08-16 00:45:53,150 - __main__ - INFO - 🎉 All models ready
+INFO:     connection open
+2025-08-16 00:45:54,159 - __main__ - INFO - 📥 Audio chunk: 5336 chars base64, sampleRate=16000
+2025-08-16 00:45:54,159 - __main__ - INFO - 🎙️ Audio: 2000 samples, max_amp=0.800
+2025-08-16 00:45:54,159 - __main__ - ERROR - VAD processing failed: name 'torch' is not defined
+2025-08-16 00:45:54,159 - __main__ - INFO - 🎙️ VAD: is_speech=True, confidence=1.000
+2025-08-16 00:46:09,160 - __main__ - INFO - 🎯 EOS received
+2025-08-16 00:46:09,161 - faster_whisper - INFO - Processing audio with duration 00:00.125
+2025-08-16 00:46:12,280 - __main__ - INFO - 📤 Final ASR: 'You'
+2025-08-16 00:46:12,282 - __main__ - INFO - 📤 Sent final ASR+SER+TTS
+2025-08-16 00:46:32,290 - __main__ - INFO - WebSocket client disconnected: conn_1755279943904
+INFO:     connection closed
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

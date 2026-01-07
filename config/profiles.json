@@ -1,0 +1,44 @@
+{
+  "profiles": {
+    "cpu": {
+      "name": "CPU Profile",
+      "description": "Optimized for local development and CPU-only environments",
+      "vad": {
+        "threshold": 0.5
+      },
+      "asr": {
+        "model_size": "small",
+        "device": "cpu",
+        "compute_type": "int8"
+      },
+      "ser": {
+        "device": "cpu"
+      },
+      "tts": {
+        "device": "cpu",
+        "use_gpu": false
+      }
+    },
+    "gpu": {
+      "name": "GPU Profile", 
+      "description": "Optimized for cloud GPU instances",
+      "vad": {
+        "threshold": 0.5
+      },
+      "asr": {
+        "model_size": "medium",
+        "device": "cuda",
+        "compute_type": "int8"
+      },
+      "ser": {
+        "device": "cuda"
+      },
+      "tts": {
+        "device": "cuda",
+        "use_gpu": true
+      }
+    }
+  },
+  "default_profile": "cpu",
+  "auto_detect_gpu": true
+}

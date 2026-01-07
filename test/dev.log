@@ -1,0 +1,14 @@
+
+> voice-service-test-ui@1.0.0 dev
+> vite
+
+
+  VITE v5.4.19  ready in 1537 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://192.168.1.2:5173/
+10:03:30 PM [vite] hmr update /src/App.tsx, /src/index.css
+10:03:44 PM [vite] hmr update /src/App.tsx, /src/index.css
+10:06:28 PM [vite] hmr update /src/App.tsx, /src/index.css
+12:44:29 PM [vite] hmr update /src/App.tsx, /src/index.css
+12:44:45 PM [vite] hmr update /src/App.tsx, /src/index.css

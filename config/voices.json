@@ -1,0 +1,19 @@
+{
+  "voices": {
+    "default": {
+      "name": "Default Voice",
+      "description": "Standard conversational voice with Chatterbox TTS",
+      "gender": "neutral",
+      "language": "en",
+      "audio_prompt_path": null
+    },
+    "expressive": {
+      "name": "Expressive Voice",
+      "description": "More expressive voice for emotional content",
+      "gender": "neutral", 
+      "language": "en",
+      "audio_prompt_path": null
+    }
+  },
+  "default_voice": "default"
+}

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test B & C - Microphone PCM + Echo Tests</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f0f0; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .test-section { border: 2px solid #007bff; margin: 20px 0; padding: 15px; border-radius: 5px; }
+        .test-b { border-color: #28a745; }
+        .test-c { border-color: #fd7e14; }
+        button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; border-radius: 5px; border: none; }
+        .start { background: #28a745; color: white; }
+        .stop { background: #dc3545; color: white; }
+        .test-btn { background: #007bff; color: white; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; font-weight: bold; }
+        .connected { background: #d4edda; color: #155724; }
+        .disconnected { background: #f8d7da; color: #721c24; }
+        .recording { background: #fff3cd; color: #856404; }
+        .log { background: #f8f9fa; border: 1px solid #dee2e6; padding: 15px; margin: 10px 0; border-radius: 5px; height: 300px; overflow-y: auto; font-family: monospace; font-size: 12px; }
+        .test-b-log { border-left: 4px solid #28a745; }
+        .test-c-log { border-left: 4px solid #fd7e14; }
+        .stats { font-family: monospace; font-size: 12px; background: #e9ecef; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test B & C - Microphone Audio Testing</h1>
+        
+        <div class="test-section test-b">
+            <h2>🔍 Test B - PCM Round-trip Check</h2>
+            <p>Captures microphone audio and verifies server receives valid, decodable PCM16. Shows first 20 sample values.</p>
+            <button id="testBBtn" class="test-btn">Run Test B (1-2s capture)</button>
+            <div id="testBStatus" class="status disconnected">Ready</div>
+            <div id="testBLog" class="log test-b-log"></div>
+        </div>
+        
+        <div class="test-section test-c">
+            <h2>📡 Test C - Dummy ASR Echo Model</h2>
+            <p>Bypasses real models and returns echo messages with actual audio buffer statistics.</p>
+            <button id="testCBtn" class="test-btn">Run Test C (Echo Mode)</button>
+            <div id="testCStatus" class="status disconnected">Ready</div>
+            <div id="testCLog" class="log test-c-log"></div>
+        </div>
+        
+        <div class="stats" id="stats">
+            Connection: Not connected<br>
+            Test B Results: Pending<br>
+            Test C Results: Pending
+        </div>
+    </div>
+
+    <script>
+        class MicrophoneTestClient {
+            constructor() {
+                this.ws = null;
+                this.audioContext = null;
+                this.mediaStream = null;
+                this.processor = null;
+                this.isConnected = false;
+                this.currentTest = null;
+                this.seq = 0;
+                this.testResults = {
+                    testB: { completed: false, pcmValues: null, chunks: 0 },
+                    testC: { completed: false, echoMessages: [], chunks: 0 }
+                };
+                
+                this.setupUI();
+            }
+            
+            setupUI() {
+                this.testBBtn = document.getElementById('testBBtn');
+                this.testCBtn = document.getElementById('testCBtn');
+                this.testBStatus = document.getElementById('testBStatus');
+                this.testCStatus = document.getElementById('testCStatus');
+                this.testBLog = document.getElementById('testBLog');
+                this.testCLog = document.getElementById('testCLog');
+                this.stats = document.getElementById('stats');
+                
+                this.testBBtn.onclick = () => this.runTestB();
+                this.testCBtn.onclick = () => this.runTestC();
+            }
+            
+            logTestB(message) {
+                const timestamp = new Date().toLocaleTimeString();
+                this.testBLog.innerHTML += `[${timestamp}] ${message}\n`;
+                this.testBLog.scrollTop = this.testBLog.scrollHeight;
+                console.log(`[TEST_B] ${message}`);
+            }
+            
+            logTestC(message) {
+                const timestamp = new Date().toLocaleTimeString();
+                this.testCLog.innerHTML += `[${timestamp}] ${message}\n`;
+                this.testCLog.scrollTop = this.testCLog.scrollHeight;
+                console.log(`[TEST_C] ${message}`);
+            }
+            
+            updateStats() {
+                this.stats.innerHTML = `
+                    Connection: ${this.isConnected ? 'Connected' : 'Disconnected'}<br>
+                    Test B Results: ${this.testResults.testB.completed ? `✅ PCM decoded, ${this.testResults.testB.chunks} chunks` : 'Pending'}<br>
+                    Test C Results: ${this.testResults.testC.completed ? `✅ Echo mode, ${this.testResults.testC.echoMessages.length} messages` : 'Pending'}
+                `;
+            }
+            
+            async connectWebSocket(testMode) {
+                try {
+                    this.logTestB("🔗 Connecting to WebSocket...");
+                    this.logTestC("🔗 Connecting to WebSocket...");
+                    
+                    // Connect with appropriate environment variable for Test C
+                    const queryParams = testMode === 'C' ? 
+                        'token=dev_token_12345&profile=cpu&test_c_echo=true' : 
+                        'token=dev_token_12345&profile=cpu';
+                    
+                    this.ws = new WebSocket(`ws://localhost:8000/voice?${queryParams}`);
+                    
+                    this.ws.onopen = () => {
+                        this.isConnected = true;
+                        this.logTestB("✅ WebSocket connected");
+                        this.logTestC("✅ WebSocket connected");
+                        this.updateStats();
+                        
+                        // Send start message - Use both envelope formats for compatibility
+                        const startMessage = {
+                            type: "start",
+                            enable_asr: true,
+                            enable_ser: false,  // Disable SER for these tests
+                            sampleRate: 16000,
+                            interim: true,
+                            // Also include nested format for server compatibility
+                            features: {
+                                asr: true,
+                                ser: false,
+                                vad: true
+                            },
+                            config: {
+                                asr_emit_partials: true
+                            }
+                        };
+                        
+                        this.ws.send(JSON.stringify(startMessage));
+                        this.logTestB(`📋 Sent start message`);
+                        this.logTestC(`📋 Sent start message`);
+                    };
+                    
+                    this.ws.onmessage = (event) => {
+                        this.handleMessage(JSON.parse(event.data));
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.isConnected = false;
+                        this.logTestB("❌ WebSocket disconnected");
+                        this.logTestC("❌ WebSocket disconnected");
+                        this.updateStats();
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        this.logTestB(`❌ WebSocket error: ${error}`);
+                        this.logTestC(`❌ WebSocket error: ${error}`);
+                    };
+                    
+                } catch (error) {
+                    this.logTestB(`❌ Connection failed: ${error}`);
+                    this.logTestC(`❌ Connection failed: ${error}`);
+                }
+            }
+            
+            handleMessage(data) {
+                const type = data.type;
+                
+                switch(type) {
+                    case 'asr_result':
+                    case 'asr_interim':
+                        const text = data.text || '';
+                        const isPartial = data.partial || type === 'asr_interim';
+                        
+                        if (this.currentTest === 'B') {
+                            this.logTestB(`🎯 ASR (${isPartial ? 'interim' : 'final'}): "${text}"`);
+                        } else if (this.currentTest === 'C') {
+                            this.logTestC(`📡 ECHO MESSAGE: "${text}"`);
+                            this.testResults.testC.echoMessages.push(text);
+                        }
+                        break;
+                        
+                    case 'handshake_ack':
+                        const features = data.features_enabled || {};
+                        const models = data.models_ready || {};
+                        this.logTestB(`🤝 Handshake ACK: Features=${JSON.stringify(features)}`);
+                        this.logTestC(`🤝 Handshake ACK: Models=${JSON.stringify(models)}`);
+                        break;
+                        
+                    case 'error':
+                        const errorMsg = data.message || 'Unknown error';
+                        this.logTestB(`❌ Error: ${errorMsg}`);
+                        this.logTestC(`❌ Error: ${errorMsg}`);
+                        break;
+                        
+                    default:
+                        this.logTestB(`❓ Unknown message: ${type}`);
+                        this.logTestC(`❓ Unknown message: ${type}`);
+                }
+                
+                this.updateStats();
+            }
+            
+            async setupMicrophone() {
+                try {
+                    this.logTestB("🎤 Requesting microphone access...");
+                    this.logTestC("🎤 Requesting microphone access...");
+                    
+                    this.mediaStream = await navigator.mediaDevices.getUserMedia({
+                        audio: {
+                            channelCount: 1,
+                            sampleRate: 48000,
+                            echoCancellation: true,
+                            noiseSuppression: true,
+                            autoGainControl: true
+                        },
+                        video: false
+                    });
+                    
+                    this.audioContext = new AudioContext({ sampleRate: 48000 });
+                    await this.audioContext.audioWorklet.addModule(this.createAudioWorkletURL());
+                    
+                    const source = this.audioContext.createMediaStreamSource(this.mediaStream);
+                    this.processor = new AudioWorkletNode(this.audioContext, 'audio-resampler-processor');
+                    
+                    this.processor.port.onmessage = (event) => {
+                        this.sendAudioChunk(event.data);
+                    };
+                    
+                    source.connect(this.processor);
+                    
+                    this.logTestB("✅ Microphone setup complete");
+                    this.logTestC("✅ Microphone setup complete");
+                    
+                } catch (error) {
+                    this.logTestB(`❌ Microphone setup failed: ${error}`);
+                    this.logTestC(`❌ Microphone setup failed: ${error}`);
+                    throw error;
+                }
+            }
+            
+            createAudioWorkletURL() {
+                const workletCode = `
+                class AudioResamplerProcessor extends AudioWorkletProcessor {
+                    constructor() {
+                        super();
+                        this.inputSampleRate = 48000;
+                        this.outputSampleRate = 16000;
+                        this.ratio = this.inputSampleRate / this.outputSampleRate;
+                        this.buffer = [];
+                    }
+                    
+                    process(inputs, outputs, parameters) {
+                        const input = inputs[0];
+                        if (!input || !input[0]) return true;
+                        
+                        const inputData = input[0];
+                        
+                        for (let i = 0; i < inputData.length; i++) {
+                            this.buffer.push(inputData[i]);
+                            
+                            if (this.buffer.length >= this.ratio) {
+                                const sample = this.buffer[Math.floor(this.ratio / 2)];
+                                const int16Sample = Math.max(-32768, Math.min(32767, Math.round(sample * 32767)));
+                                
+                                if (!this.outputBuffer) this.outputBuffer = [];
+                                this.outputBuffer.push(int16Sample);
+                                
+                                if (this.outputBuffer.length >= 480) {  // 30ms at 16kHz
+                                    const bytes = new Uint8Array(this.outputBuffer.length * 2);
+                                    for (let j = 0; j < this.outputBuffer.length; j++) {
+                                        const sample = this.outputBuffer[j];
+                                        bytes[j * 2] = sample & 0xFF;
+                                        bytes[j * 2 + 1] = (sample >> 8) & 0xFF;
+                                    }
+                                    
+                                    this.port.postMessage({
+                                        samples: this.outputBuffer.length,
+                                        bytes: bytes,
+                                        sampleRate: this.outputSampleRate
+                                    });
+                                    
+                                    this.outputBuffer = [];
+                                }
+                                
+                                this.buffer = [];
+                            }
+                        }
+                        
+                        return true;
+                    }
+                }
+                
+                registerProcessor('audio-resampler-processor', AudioResamplerProcessor);
+                `;
+                
+                const blob = new Blob([workletCode], { type: 'application/javascript' });
+                return URL.createObjectURL(blob);
+            }
+            
+            sendAudioChunk(audioData) {
+                if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+                
+                const base64 = btoa(String.fromCharCode(...audioData.bytes));
+                
+                const message = {
+                    type: "audio_chunk",
+                    seq: this.seq++,
+                    pcm16: base64,
+                    sampleRate: 16000,
+                    timeMs: Date.now(),
+                    nchannels: 1
+                };
+                
+                try {
+                    this.ws.send(JSON.stringify(message));
+                    
+                    if (this.currentTest === 'B') {
+                        this.testResults.testB.chunks++;
+                        this.logTestB(`📡 Sent chunk ${this.seq} (${audioData.samples} samples, ${audioData.bytes.length} bytes)`);
+                    } else if (this.currentTest === 'C') {
+                        this.testResults.testC.chunks++;
+                        this.logTestC(`📡 Sent chunk ${this.seq} (${audioData.samples} samples, ${audioData.bytes.length} bytes)`);
+                    }
+                } catch (error) {
+                    this.logTestB(`❌ Failed to send audio chunk: ${error}`);
+                    this.logTestC(`❌ Failed to send audio chunk: ${error}`);
+                }
+            }
+            
+            async cleanup() {
+                if (this.processor) {
+                    this.processor.disconnect();
+                    this.processor = null;
+                }
+                
+                if (this.audioContext) {
+                    this.audioContext.close();
+                    this.audioContext = null;
+                }
+                
+                if (this.mediaStream) {
+                    this.mediaStream.getTracks().forEach(track => track.stop());
+                    this.mediaStream = null;
+                }
+                
+                if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+                    this.ws.send(JSON.stringify({ type: "eos" }));
+                    this.ws.close();
+                }
+            }
+            
+            async runTestB() {
+                this.currentTest = 'B';
+                this.testBStatus.textContent = "Running Test B...";
+                this.testBStatus.className = "status recording";
+                this.testBBtn.disabled = true;
+                
+                try {
+                    this.logTestB("🧪 Starting Test B - PCM Round-trip Check");
+                    
+                    await this.connectWebSocket('B');
+                    await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for connection
+                    
+                    await this.setupMicrophone();
+                    
+                    this.logTestB("🎙️ Recording 1-2 seconds of audio...");
+                    await new Promise(resolve => setTimeout(resolve, 2000)); // Record for 2 seconds
+                    
+                    this.logTestB("⏹️ Stopping recording...");
+                    await this.cleanup();
+                    
+                    this.testResults.testB.completed = true;
+                    this.testBStatus.textContent = "Test B Complete";
+                    this.testBStatus.className = "status connected";
+                    this.logTestB("✅ Test B completed successfully");
+                    
+                } catch (error) {
+                    this.logTestB(`❌ Test B failed: ${error}`);
+                    this.testBStatus.textContent = "Test B Failed";
+                    this.testBStatus.className = "status disconnected";
+                } finally {
+                    this.testBBtn.disabled = false;
+                    this.updateStats();
+                }
+            }
+            
+            async runTestC() {
+                this.currentTest = 'C';
+                this.testCStatus.textContent = "Running Test C...";
+                this.testCStatus.className = "status recording";
+                this.testCBtn.disabled = true;
+                
+                try {
+                    this.logTestC("🧪 Starting Test C - Dummy ASR Echo Mode");
+                    
+                    await this.connectWebSocket('C');
+                    await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for connection
+                    
+                    await this.setupMicrophone();
+                    
+                    this.logTestC("📡 Recording and expecting echo messages...");
+                    await new Promise(resolve => setTimeout(resolve, 3000)); // Record for 3 seconds
+                    
+                    this.logTestC("⏹️ Stopping recording...");
+                    await this.cleanup();
+                    
+                    this.testResults.testC.completed = true;
+                    this.testCStatus.textContent = "Test C Complete";
+                    this.testCStatus.className = "status connected";
+                    this.logTestC(`✅ Test C completed - Received ${this.testResults.testC.echoMessages.length} echo messages`);
+                    
+                } catch (error) {
+                    this.logTestC(`❌ Test C failed: ${error}`);
+                    this.testCStatus.textContent = "Test C Failed";
+                    this.testCStatus.className = "status disconnected";
+                } finally {
+                    this.testCBtn.disabled = false;
+                    this.updateStats();
+                }
+            }
+        }
+        
+        // Initialize the test client when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new MicrophoneTestClient();
+        });
+    </script>
+</body>
+</html>

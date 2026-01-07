@@ -1,0 +1,171 @@
+2025-08-17 19:19:52,680 - __main__ - INFO - 🧪 Starting PCM16 JSON Frame Test
+2025-08-17 19:19:52,681 - __main__ - INFO - 📊 Test Parameters:
+2025-08-17 19:19:52,684 - __main__ - INFO -    - Sample Rate: 16000 Hz
+2025-08-17 19:19:52,684 - __main__ - INFO -    - Chunk Duration: 20ms (320 samples)
+2025-08-17 19:19:52,684 - __main__ - INFO -    - Total Duration: 2.0s (100 chunks)
+2025-08-17 19:19:52,692 - __main__ - INFO - 🎵 Generated test audio: 32000 samples, max_amp=0.300
+2025-08-17 19:19:52,692 - __main__ - INFO - 🔌 Connecting to ws://localhost:8000/voice?token=test_pcm16&profile=cpu
+2025-08-17 19:19:53,014 - __main__ - ERROR - ❌ Test failed with exception: Multiple exceptions: [Errno 61] Connect call failed ('::1', 8000, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 8000)
+2025-08-17 19:19:53,026 - __main__ - ERROR - Traceback (most recent call last):
+  File "/Users/MAC/Downloads/voice/test/test_pcm16_frames.py", line 67, in test_pcm16_json_frames
+    async with websockets.connect(uri) as websocket:
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/websockets/asyncio/client.py", line 587, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/websockets/asyncio/client.py", line 541, in __await_impl__
+    self.connection = await self.create_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/websockets/asyncio/client.py", line 467, in create_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py", line 1129, in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+OSError: Multiple exceptions: [Errno 61] Connect call failed ('::1', 8000, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 8000)
+
+2025-08-17 19:19:53,028 - __main__ - INFO - 🏁 Test completed with exit code: 1
+2025-08-17 19:22:12,103 - __main__ - INFO - 🧪 Starting PCM16 JSON Frame Test
+2025-08-17 19:22:12,104 - __main__ - INFO - 📊 Test Parameters:
+2025-08-17 19:22:12,122 - __main__ - INFO -    - Sample Rate: 16000 Hz
+2025-08-17 19:22:12,122 - __main__ - INFO -    - Chunk Duration: 20ms (320 samples)
+2025-08-17 19:22:12,122 - __main__ - INFO -    - Total Duration: 2.0s (100 chunks)
+2025-08-17 19:22:12,159 - __main__ - INFO - 🎵 Generated test audio: 32000 samples, max_amp=0.300
+2025-08-17 19:22:12,160 - __main__ - INFO - 🔌 Connecting to ws://localhost:8000/voice?token=test_pcm16&profile=cpu
+2025-08-17 19:22:12,459 - __main__ - INFO - ✅ WebSocket connected successfully
+2025-08-17 19:22:12,459 - __main__ - INFO - 📤 WS SEND start handshake
+2025-08-17 19:22:12,460 - __main__ - INFO -    Payload: {'type': 'start', 'asr': True, 'ser': True, 'interim': True, 'sampleRate': 16000}
+2025-08-17 19:22:12,461 - __main__ - INFO - 📥 WS RECV ready: {'type': 'ready', 'message': 'Minimal server ready', 'timestamp': 1755433332460}
+2025-08-17 19:22:12,461 - __main__ - INFO - ✅ Ready handshake completed
+2025-08-17 19:22:12,461 - __main__ - INFO - 📤 Sending 100 PCM16 JSON frames...
+2025-08-17 19:22:12,889 - __main__ - INFO - 📤 Sent chunk #25/100, seq=25, amp=0.205
+2025-08-17 19:22:13,334 - __main__ - INFO - 📤 Sent chunk #50/100, seq=50, amp=0.143
+2025-08-17 19:22:13,782 - __main__ - INFO - 📤 Sent chunk #75/100, seq=75, amp=0.203
+2025-08-17 19:22:14,214 - __main__ - INFO - 📤 Sent chunk #100/100, seq=100, amp=0.150
+2025-08-17 19:22:14,232 - __main__ - INFO - 📤 Completed sending 100 chunks in 1.77s
+2025-08-17 19:22:14,232 - __main__ - INFO - 📤 WS SEND eos
+2025-08-17 19:22:14,233 - __main__ - INFO -    Total chunks sent: 100
+2025-08-17 19:22:14,233 - __main__ - INFO - 👂 Listening for server responses...
+2025-08-17 19:22:14,233 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,233 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,233 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,233 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,233 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,233 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,233 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,233 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,234 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,234 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,234 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,234 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,234 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,234 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,234 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,234 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,234 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,235 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,235 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,235 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,235 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,235 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,235 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,236 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,237 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,238 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,239 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎭 SER : test (0.50)
+2025-08-17 19:22:14,240 - __main__ - INFO - 📥 🎯 finalized: Minimal test completed
+2025-08-17 19:22:14,240 - __main__ - INFO - 🏁 Stream processing completed - breaking listen loop
+2025-08-17 19:22:14,240 - __main__ - INFO - 
+2025-08-17 19:22:14,240 - __main__ - INFO - ============================================================
+2025-08-17 19:22:14,240 - __main__ - INFO - 📊 PCM16 JSON FRAME TEST RESULTS
+2025-08-17 19:22:14,241 - __main__ - INFO - ============================================================
+2025-08-17 19:22:14,241 - __main__ - INFO - ✅ WebSocket Connection: SUCCESS
+2025-08-17 19:22:14,241 - __main__ - INFO - ✅ Handshake (start/ready): SUCCESS
+2025-08-17 19:22:14,241 - __main__ - INFO - ✅ Chunks Sent: 100/100
+2025-08-17 19:22:14,241 - __main__ - INFO - ✅ EOS Sent: SUCCESS
+2025-08-17 19:22:14,241 - __main__ - INFO - 
+2025-08-17 19:22:14,241 - __main__ - INFO - 📥 Server Response Summary:
+2025-08-17 19:22:14,241 - __main__ - INFO -    ✅ ser: 100
+2025-08-17 19:22:14,241 - __main__ - INFO -    ✅ ready: 1
+2025-08-17 19:22:14,241 - __main__ - INFO -    ✅ finalized: 1
+2025-08-17 19:22:14,241 - __main__ - INFO - 📊 Total Responses: 101
+2025-08-17 19:22:14,241 - __main__ - INFO - 
+2025-08-17 19:22:14,241 - __main__ - INFO - ⚠️ TEST RESULT: PARTIAL SUCCESS
+2025-08-17 19:22:14,241 - __main__ - INFO -    - WebSocket connectivity: ✅
+2025-08-17 19:22:14,241 - __main__ - INFO -    - PCM16 schema compliance: ✅
+2025-08-17 19:22:14,241 - __main__ - INFO -    - ASR processing: ❌
+2025-08-17 19:22:14,241 - __main__ - INFO -    - SER processing: ✅
+2025-08-17 19:22:14,241 - __main__ - INFO -    - Stream finalization: ✅
+2025-08-17 19:22:14,244 - __main__ - INFO - 🏁 Test completed with exit code: 0

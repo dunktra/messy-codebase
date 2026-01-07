@@ -1,0 +1,28 @@
+INFO:__main__:🎤 Connecting to ws://127.0.0.1:8000/voice...
+INFO:__main__:✅ WebSocket connected successfully
+INFO:__main__:📤 Sent start message
+INFO:__main__:🎵 Generating speech-like audio...
+INFO:__main__:📤 Sending 48000 samples in 150 chunks...
+INFO:__main__:📤 Sent chunk 10
+INFO:__main__:📤 Sent chunk 20
+INFO:__main__:📤 Sent chunk 30
+INFO:__main__:📤 Sent chunk 40
+INFO:__main__:📤 Sent chunk 50
+INFO:__main__:📤 Sent chunk 60
+INFO:__main__:📤 Sent chunk 70
+INFO:__main__:📤 Sent chunk 80
+INFO:__main__:📤 Sent chunk 90
+INFO:__main__:📤 Sent chunk 100
+INFO:__main__:📤 Sent chunk 110
+INFO:__main__:📤 Sent chunk 120
+INFO:__main__:📤 Sent chunk 130
+INFO:__main__:📤 Sent chunk 140
+INFO:__main__:📤 Sent chunk 150
+INFO:__main__:📤 Sent EOS message
+INFO:__main__:⏳ Waiting for server to finish processing...
+INFO:__main__:✅ Test completed - ASR results: 0, SER results: 0
+WARNING:__main__:⚠️ No speech detected - check audio input or microphone
+WARNING:__main__:⚠️ No emotions detected - check audio processing
+
+🎯 ASR Working: ❌
+😊 SER Working: ❌

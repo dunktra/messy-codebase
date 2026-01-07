@@ -1,0 +1,128 @@
+2025-08-16 00:48:03,012 - __main__ - INFO - Starting server on 0.0.0.0:8000
+INFO:     Started server process [22216]
+INFO:     Waiting for application startup.
+2025-08-16 00:48:03,148 - main - INFO - Starting Emotion-Aware Voice Service v1.0
+2025-08-16 00:48:03,148 - src.config.manager - INFO - No GPU detected, using CPU profile
+2025-08-16 00:48:03,148 - main - INFO - Auto-detected profile: cpu
+2025-08-16 00:48:03,149 - src.config.manager - INFO - Loaded emotion mapping for 5 emotions
+2025-08-16 00:48:03,149 - src.config.manager - INFO - Loaded 2 voice configurations
+2025-08-16 00:48:03,150 - src.config.manager - INFO - Loaded 2 deployment profiles
+2025-08-16 00:48:03,150 - main - INFO - Warming up REST pipeline...
+2025-08-16 00:48:03,150 - src.config.manager - INFO - No GPU detected, using CPU profile
+2025-08-16 00:48:03,150 - src.pipeline.manager - INFO - 🚀 LAZY INITIALIZING voice pipeline with profile: cpu
+2025-08-16 00:48:03,151 - src.pipeline.manager - INFO - 🔧 Pipeline config created: VAD threshold=0.01
+2025-08-16 00:48:03,151 - src.pipeline.manager - INFO - 🎉 Pipeline configuration loaded in 0.00s (models will load on demand)
+2025-08-16 00:48:03,151 - src.api.routes - INFO - REST pipeline manager initialized
+2025-08-16 00:48:03,151 - main - INFO - REST pipeline warmed up successfully
+2025-08-16 00:48:03,151 - main - INFO - Warming up WebSocket pipeline...
+2025-08-16 00:48:03,151 - src.api.websocket - INFO - 🔧 Creating new WebSocket pipeline manager...
+2025-08-16 00:48:03,151 - src.config.manager - INFO - No GPU detected, using CPU profile
+2025-08-16 00:48:03,151 - src.api.websocket - INFO - 🔧 Using profile: cpu
+2025-08-16 00:48:03,151 - src.api.websocket - INFO - 🔧 Pipeline manager created, starting initialization...
+2025-08-16 00:48:03,151 - src.pipeline.manager - INFO - 🚀 LAZY INITIALIZING voice pipeline with profile: cpu
+2025-08-16 00:48:03,152 - src.pipeline.manager - INFO - 🔧 Pipeline config created: VAD threshold=0.01
+2025-08-16 00:48:03,152 - src.pipeline.manager - INFO - 🎉 Pipeline configuration loaded in 0.00s (models will load on demand)
+2025-08-16 00:48:03,152 - src.api.websocket - INFO - ✅ WebSocket pipeline manager initialized successfully
+2025-08-16 00:48:03,152 - main - INFO - WebSocket pipeline warmed up successfully
+2025-08-16 00:48:03,152 - main - INFO - Voice service startup completed successfully
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51847 - "WebSocket /voice?token=dev_token_12345&profile=cpu" [accepted]
+2025-08-16 00:48:17,860 - src.api.websocket - INFO - WebSocket connection established: 014b86f8-67f9-4739-a79b-ee369f9b90e5
+2025-08-16 00:48:17,860 - src.api.endpoints - INFO - Voice WebSocket connected: 014b86f8-67f9-4739-a79b-ee369f9b90e5
+INFO:     connection open
+2025-08-16 00:48:18,884 - src.api.websocket - INFO - 📥 WS RECV [014b86f8-67f9-4739-a79b-ee369f9b90e5]: chunk - pcm16_length=5336, timeMs=1755280098881, sampleRate=16000
+2025-08-16 00:48:18,884 - src.api.websocket - INFO - 🎙️ HANDLING audio chunk for 014b86f8-67f9-4739-a79b-ee369f9b90e5
+2025-08-16 00:48:18,885 - src.api.websocket - INFO - 🎙️ Chunk details: sampleRate=16000, timeMs=1755280098881, pcm16_length=5336
+2025-08-16 00:48:18,885 - src.api.websocket - INFO - 🎙️ ✅ Decoded base64 audio: 4000 bytes
+2025-08-16 00:48:18,886 - src.api.websocket - INFO - 🎙️ Created AudioChunk: 4000 bytes, timestamp=1755280098881
+2025-08-16 00:48:18,886 - src.api.websocket - INFO - 🎙️ Sending chunk to pipeline...
+2025-08-16 00:48:18,886 - src.pipeline.manager - INFO - 🎙️ PROCESSING audio chunk: 4000 bytes, timestamp=1755280098881
+2025-08-16 00:48:18,889 - src.pipeline.manager - INFO - 🎙️ Audio amplitude: max=0.8000, samples=2000
+2025-08-16 00:48:18,889 - src.pipeline.manager - INFO - 🎙️ Step 1: Lazy loading VAD...
+2025-08-16 00:48:18,889 - src.pipeline.manager - INFO - 🔧 Lazy loading VAD...
+Using cache found in /Users/MAC/.cache/torch/hub/snakers4_silero-vad_master
+2025-08-16 00:48:19,963 - src.pipeline.vad - INFO - VAD model initialized successfully
+2025-08-16 00:48:19,963 - src.pipeline.manager - INFO - ✅ VAD lazy loaded successfully in 1.07s
+2025-08-16 00:48:19,963 - src.pipeline.manager - INFO - 🎙️ Step 1: Running VAD...
+2025-08-16 00:48:20,445 - src.pipeline.manager - INFO - 🎙️ VAD result: is_speech=True, confidence=0.088, threshold=0.01
+2025-08-16 00:48:20,445 - src.pipeline.manager - INFO - 🎙️ 🗣️ SPEECH DETECTED! Processing audio chunk...
+2025-08-16 00:48:20,445 - src.pipeline.manager - INFO - 🎙️ Added chunk to buffer (buffer has 1 chunks)
+2025-08-16 00:48:20,445 - src.pipeline.manager - INFO - 🎙️ Step 3: Lazy loading ASR...
+2025-08-16 00:48:20,445 - src.pipeline.manager - INFO - 🔧 Lazy loading ASR...
+2025-08-16 00:48:20,446 - src.pipeline.asr - INFO - Initializing ASR model: small on cpu
+2025-08-16 00:48:23,803 - src.pipeline.asr - INFO - ASR model initialized successfully
+2025-08-16 00:48:23,804 - src.pipeline.manager - INFO - ✅ ASR lazy loaded successfully in 3.36s
+2025-08-16 00:48:23,804 - src.pipeline.manager - INFO - 🎙️ Step 3: Running ASR on chunk...
+2025-08-16 00:48:23,805 - faster_whisper - INFO - Processing audio with duration 00:00.125
+2025-08-16 00:48:36,481 - faster_whisper - INFO - Detected language 'en' with probability 0.46
+2025-08-16 00:48:50,607 - src.pipeline.manager - INFO - 🎙️ ASR returned no result (chunk too short)
+2025-08-16 00:48:50,608 - src.api.websocket - INFO - 🎙️ Pipeline processing complete for chunk - 0 messages sent
+2025-08-16 00:48:50,609 - src.api.websocket - INFO - 📥 WS RECV [014b86f8-67f9-4739-a79b-ee369f9b90e5]: eos - {'type': 'eos'}
+2025-08-16 00:48:50,610 - src.api.websocket - INFO - 🎯 EOS received for 014b86f8-67f9-4739-a79b-ee369f9b90e5 - Starting final processing
+2025-08-16 00:48:50,611 - src.api.websocket - INFO - 🎯 Pipeline config loaded: True
+2025-08-16 00:48:50,611 - src.api.websocket - INFO - 📊 Utterance complete for 014b86f8-67f9-4739-a79b-ee369f9b90e5: chunks=1, bytes=4000, sample_rates={16000: 1}
+2025-08-16 00:48:50,612 - src.pipeline.manager - INFO - 🎯 Processing end of speech signal
+2025-08-16 00:48:50,613 - src.pipeline.manager - INFO - 🎯 Lazy loading ASR for final processing...
+2025-08-16 00:48:50,616 - faster_whisper - INFO - Processing audio with duration 00:00.125
+INFO:     connection closed
+2025-08-16 00:49:03,409 - faster_whisper - INFO - Detected language 'en' with probability 0.46
+2025-08-16 00:49:20,599 - src.pipeline.manager - INFO - 🎯 No final ASR result
+2025-08-16 00:49:20,599 - src.pipeline.manager - INFO - 🎯 Lazy loading SER for final processing...
+2025-08-16 00:49:20,600 - src.pipeline.manager - INFO - 🔧 Lazy loading SER...
+2025-08-16 00:49:20,600 - src.pipeline.ser - INFO - Initializing SER model: speechbrain/emotion-recognition-wav2vec2-IEMOCAP on cpu
+2025-08-16 00:49:25,318 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-08-16 00:49:25,318 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-08-16 00:49:25,319 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-08-16 00:49:25,319 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-08-16 00:49:25,499 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-08-16 00:49:25,500 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-08-16 00:49:25,502 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-08-16 00:49:25,502 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+/Users/MAC/Downloads/voice/src/pipeline/ser.py:53: UserWarning: Module 'speechbrain.pretrained' was deprecated, redirecting to 'speechbrain.inference'. Please update your script. This is a change from SpeechBrain 1.0. See: https://github.com/speechbrain/speechbrain/releases/tag/v1.0.0
+  from speechbrain.pretrained import EncoderClassifier
+2025-08-16 00:49:25,560 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 00:49:25,856 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/transformers/configuration_utils.py:306: UserWarning: Passing `gradient_checkpointing` to a config initialization is deprecated and will be removed in v5 Transformers. Using `model.gradient_checkpointing_enable()` instead, or if you are using the `Trainer` API, pass `gradient_checkpointing=True` in your `TrainingArguments`.
+  warnings.warn(
+2025-08-16 00:49:47,460 - speechbrain.lobes.models.huggingface_transformers.huggingface - WARNING - speechbrain.lobes.models.huggingface_transformers.huggingface - Wav2Vec2Model is frozen.
+2025-08-16 00:49:48,084 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-08-16 00:49:48,084 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-08-16 00:49:48,086 - speechbrain.utils.parameter_transfer - DEBUG - Fetching files for pretraining (no collection directory set)
+2025-08-16 00:49:48,087 - speechbrain.utils.fetching - INFO - Fetch wav2vec2.ckpt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 00:49:48,359 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["wav2vec2"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/wav2vec2.ckpt
+2025-08-16 00:49:48,359 - speechbrain.utils.fetching - INFO - Fetch model.ckpt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 00:49:48,637 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["model"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/model.ckpt
+2025-08-16 00:49:48,638 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Fetching from HuggingFace Hub 'speechbrain/emotion-recognition-wav2vec2-IEMOCAP' if not cached
+2025-08-16 00:49:48,973 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 00:49:48,974 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: wav2vec2, model, label_encoder
+2025-08-16 00:49:48,974 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): wav2vec2 -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/wav2vec2.ckpt
+2025-08-16 00:49:48,975 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): model -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/model.ckpt
+2025-08-16 00:49:48,975 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 00:49:56,683 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /Users/MAC/.cache/huggingface/hub/models--speechbrain--emotion-recognition-wav2vec2-IEMOCAP/snapshots/117a9c3dff08be81a3628eecf6a66b547ec1659b/label_encoder.txt
+2025-08-16 00:49:56,695 - src.pipeline.ser - INFO - SER model initialized successfully
+2025-08-16 00:49:56,696 - src.pipeline.manager - INFO - ✅ SER lazy loaded successfully in 36.10s
+2025-08-16 00:49:56,696 - src.pipeline.manager - INFO - 🎯 Final emotion: neutral
+2025-08-16 00:49:56,699 - src.api.websocket - INFO - 📤 WS SEND: ser - emotion=neutral, confidence=1.00
+2025-08-16 00:49:56,700 - src.api.websocket - ERROR - Failed to send WebSocket message: 
+2025-08-16 00:49:56,700 - src.pipeline.manager - INFO - 🎯 No final text for TTS generation
+2025-08-16 00:49:56,700 - src.pipeline.manager - INFO - 🎯 End of speech processing complete
+2025-08-16 00:49:56,700 - src.api.websocket - INFO - 🎯 EOS processing complete for 014b86f8-67f9-4739-a79b-ee369f9b90e5 - sent 1 messages
+2025-08-16 00:49:56,701 - src.api.endpoints - ERROR - WebSocket message processing failed for 014b86f8-67f9-4739-a79b-ee369f9b90e5: WebSocket is not connected. Need to call "accept" first.
+2025-08-16 00:49:56,708 - src.api.endpoints - ERROR - Traceback (most recent call last):
+  File "/Users/MAC/Downloads/voice/src/api/endpoints.py", line 49, in websocket_voice_endpoint
+    data = await websocket.receive_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/starlette/websockets.py", line 117, in receive_text
+    raise RuntimeError('WebSocket is not connected. Need to call "accept" first.')
+RuntimeError: WebSocket is not connected. Need to call "accept" first.
+
+2025-08-16 00:49:56,708 - src.api.endpoints - ERROR - WebSocket connection error: Cannot call "send" once a close message has been sent.
+2025-08-16 00:49:56,708 - src.api.websocket - INFO - 📊 Final utterance stats for 014b86f8-67f9-4739-a79b-ee369f9b90e5: chunks=0, bytes=0, sample_rates={}
+2025-08-16 00:49:56,708 - src.api.websocket - INFO - WebSocket connection closed: 014b86f8-67f9-4739-a79b-ee369f9b90e5
+INFO:     127.0.0.1:52234 - "WebSocket /voice?token=dev_token_12345&profile=cpu" [accepted]
+2025-08-16 00:51:28,784 - src.api.websocket - INFO - WebSocket connection established: 1398aa3e-4344-46b2-9ac4-b86b2702fd0f
+2025-08-16 00:51:28,784 - src.api.endpoints - INFO - Voice WebSocket connected: 1398aa3e-4344-46b2-9ac4-b86b2702fd0f
+INFO:     connection open
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
