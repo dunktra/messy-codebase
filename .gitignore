@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Audio / large files
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Models / artifacts
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Logs
+*.log
+
+# Temp
+tmp/
+temp/
+
