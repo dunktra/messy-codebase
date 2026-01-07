@@ -33,3 +33,4 @@ models--*/
 huggingface/
 
 
+wav2vec2_checkpoints/
